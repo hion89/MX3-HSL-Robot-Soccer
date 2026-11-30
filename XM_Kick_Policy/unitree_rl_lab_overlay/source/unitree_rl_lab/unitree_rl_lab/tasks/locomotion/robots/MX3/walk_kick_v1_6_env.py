@@ -835,3 +835,90 @@ class RobotV16QCEnvCfg(RobotV16N1EnvCfg):
         p = self.events.feet_material.params
         p["static_friction_range"] = (mu, mu)
         p["dynamic_friction_range"] = (mu, mu)
+
+
+# ============================================================================
+# V1-6R (2026-11-30) — 실물 kick_qc_mu10_34300 시험 반영. QC 1.0 (34300) 에서 마찰 1.0 고정 (MX3_FEET_MU) 으로 이어 학습.
+#   실물: 킥 3/3 안 넘어짐. 하지만 킥 뒤 서 있는 동안 오른쪽 무릎 Overload (전류 0.8 → 2.4 A) 로 꺼졌다.
+#   R1 (킥 뒤 자세): 킥 감지 뒤 0.7~1.9 s 에 정책을 끊고 기본 자세 목표로 (실물 러너 kick_done 과 같다).
+#        그 구간 다리 토크 제곱 벌점 (가중치 램프 200 iteration). 찬 뒤 넘어짐 벌점 창 2.0 → 3.0 s (kick_resolved 와 같음).
+#        V1-6M1P 는 킥 내내 토크 벌점을 줘서 킥을 포기했다 → 이번 벌점은 정책이 끊긴 뒤에만 준다.
+#   R2 (모터): 실측 정적 강성 ≈ 31 N·m/rad (MuJoCo·학습 50, 기존 무작위화 ×0.8~1.2 = 40~60).
+#        다리 stiffness·damping 을 ×0.5~1.0 (25~50 / 1.25~2.5) 으로. R2D 는 여기에 Dynamixel 속도-토크 곡선
+#        τmax = 7.3·s·(V/12)·(1 − |ω|/(5.55·V/12)) (상한 5.5~7.0 N·m, s 0.9~1.05, 10.8~12 V) 를 더한다.
+#        V1-6M1 은 상한 3~5 N·m (평평한 상한 보정, 나중에 틀린 것으로 나옴) 였다.
+# ============================================================================
+R_TAU_RAMP_STEPS = 4800      # 약 200 iteration
+R_CUT_DELAY = (0.7, 1.9)
+R_FALL_WINDOW_S = 3.0
+
+
+def _apply_r1(cfg, weight: float, cut_delay=R_CUT_DELAY):
+    a = cfg.actions.JointPositionAction
+    cfg.actions.JointPositionAction = kr.PostKickCutActionCfg(
+        asset_name=a.asset_name, joint_names=a.joint_names, scale=a.scale,
+        use_default_offset=a.use_default_offset, preserve_order=a.preserve_order,
+        target_limits=a.target_limits, action_delay_range=a.action_delay_range,
+        profile_rpm_range=a.profile_rpm_range, filter_prob=a.filter_prob, filter_tau_range=a.filter_tau_range,
+        cut_delay_range=cut_delay)
+    legs = lambda: SceneEntityCfg("robot", joint_names=v14.MX_LEG_JOINTS, preserve_order=True)
+    cfg.rewards.post_cut_torque = RewTerm(func=kr.post_cut_torque_sq, weight=0.0, params={"asset_cfg": legs()})
+    cfg.rewards.metric_post_cut_knee_tau = RewTerm(
+        func=kr.metric_post_cut_knee_tau, weight=0.0,
+        params={"asset_cfg": SceneEntityCfg("robot", joint_names=[".*_knee_pitch_joint"])})
+    cfg.curriculum.post_cut_torque_w = CurrTerm(func=kr.ramp_reward_weight,
+                                                params={"term_name": "post_cut_torque", "target": weight,
+                                                        "ramp_steps": R_TAU_RAMP_STEPS})
+    cfg.rewards.fall_after_kick.params["window_s"] = R_FALL_WINDOW_S
+    _k_reattach_gate(cfg)
+
+
+def _apply_r2(cfg, gain_scale=(0.5, 1.0), dxl_curve=False):
+    g = getattr(cfg.events, "randomize_actuator_gains", None)
+    if g is None:
+        cfg.events.randomize_actuator_gains = EventTerm(
+            func=mdp.randomize_actuator_gains, mode="reset",
+            params={"asset_cfg": SceneEntityCfg("robot", joint_names=v14.MX_LEG_JOINTS),
+                    "stiffness_distribution_params": gain_scale, "damping_distribution_params": gain_scale,
+                    "operation": "scale"})
+    else:
+        g.params["stiffness_distribution_params"] = gain_scale
+        g.params["damping_distribution_params"] = gain_scale
+    if dxl_curve:
+        _apply_m1(cfg, cap_range=(5.5, 7.0), stall_range=(0.9, 1.05), volt_range=(10.8, 12.0))
+
+
+@configclass
+class RobotV16R1AEnvCfg(RobotV16QCEnvCfg):        # 킥 뒤 기본 자세 + 토크 벌점 −0.03
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_r1(self, -0.03)
+
+
+@configclass
+class RobotV16R1BEnvCfg(RobotV16QCEnvCfg):        # 킥 뒤 기본 자세 + 토크 벌점 −0.1
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_r1(self, -0.1)
+
+
+@configclass
+class RobotV16R2AEnvCfg(RobotV16QCEnvCfg):        # 다리 강성·감쇠 ×0.5~1.0
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_r2(self)
+
+
+@configclass
+class RobotV16R2DEnvCfg(RobotV16QCEnvCfg):        # R2A + Dynamixel 속도-토크 곡선
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_r2(self, dxl_curve=True)
+
+
+@configclass
+class RobotV16R12EnvCfg(RobotV16QCEnvCfg):        # R1 (−0.05) + R2D
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_r2(self, dxl_curve=True)
+        _apply_r1(self, -0.05)

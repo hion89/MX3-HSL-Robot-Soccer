@@ -24,6 +24,7 @@ import mujoco_kick_stress as ks
 
 R_ROLL, L_ROLL = ks.POLICY_JOINTS.index("r_pelvis_roll_joint"), ks.POLICY_JOINTS.index("l_pelvis_roll_joint")
 R_PITCH, L_PITCH = ks.POLICY_JOINTS.index("r_pelvis_pitch_joint"), ks.POLICY_JOINTS.index("l_pelvis_pitch_joint")
+KNEES = [ks.POLICY_JOINTS.index("r_knee_pitch_joint"), ks.POLICY_JOINTS.index("l_knee_pitch_joint")]
 
 
 _DEF = {}
@@ -203,7 +204,7 @@ def _fall_side(rows, fell_t):
     return float(min(1.0, abs(r["roll"]) / max(1e-6, r["tilt"])))
 
 
-def summarize(rows, fell_t):
+def summarize(rows, fell_t, kick_s: float = 2.0):
     q = np.array([r["q"] for r in rows])
     goal = np.array([r["goal"] for r in rows])
     sat = np.array([r["sat"] for r in rows])
@@ -226,7 +227,21 @@ def summarize(rows, fell_t):
         fall_side=_fall_side(rows, fell_t),
         vball_max=float(max(r["vball"] for r in rows)),
         pushed=float(any(r.get("push", 0.0) > 0 for r in rows)),
+        # 킥 구동이 끝나 기본 자세로 바뀐 뒤 0.5 s 부터 (실물 러너 kick_done). 넘어진 시행은 넘어지기 전까지만.
+        **_hold_metrics(rows, fell_t, kick_s),
     )
+
+
+def _hold_metrics(rows, fell_t, kick_s):
+    end = fell_t if fell_t is not None else 1e9
+    h = [r for r in rows if kick_s + 0.5 <= r["t"] < end]
+    if not h:
+        return dict(hold_knee_tau=-1.0, hold_leg_tau2=-1.0, hold_knee_sat=-1.0)
+    tau = np.abs(np.array([r["tau"] for r in h]))
+    sat = np.abs(np.array([r["sat"] for r in h]))
+    return dict(hold_knee_tau=float(tau[:, KNEES].max(axis=1).mean()),
+                hold_leg_tau2=float(np.square(tau).sum(axis=1).mean()),
+                hold_knee_sat=float(sat[:, KNEES].max(axis=1).mean()))
 
 
 def main():
@@ -242,6 +257,8 @@ def main():
     ap.add_argument("--dxl-real", action="store_true",
                     help="2026-11-26 실물 시험 조건: Dynamixel 모터 모델·6.5 kg·11.3 V·공 0.30 m·필터 0.03")
     ap.add_argument("--mu", type=float, action="append", help="--dxl-real 의 발-바닥 미끄럼 마찰 (여러 번 가능, 비틀림은 mu/6)")
+    ap.add_argument("--kick-s", type=float, default=2.0, help="킥 구동 시간 [s] (실물 kick_duration). 뒤는 기본 자세 hold")
+    ap.add_argument("--after-s", type=float, default=1.5, help="킥 구동 뒤 기본 자세로 더 보는 시간 [s]")
     ap.add_argument("--rand-push", type=float, action="append",
                     help="킥 중 무작위 외력 크기 N (여러 번 가능; 방향·시점·지속 무작위, 0 = 없음)")
     args = ap.parse_args()
@@ -298,8 +315,9 @@ def main():
                 c2 = dataclasses.replace(c, strength=s)
                 res = []
                 for i in range(args.trials):
-                    rows, fell_t = run(sim, sess, c2, 1000 + i, kick_s, after_s, args.jitter, ball_x=ball_x, rand_N=rN)
-                    res.append(summarize(rows, fell_t))
+                    ksx, asx = (args.kick_s, args.after_s) if args.dxl_real else (kick_s, after_s)
+                    rows, fell_t = run(sim, sess, c2, 1000 + i, ksx, asx, args.jitter, ball_x=ball_x, rand_N=rN)
+                    res.append(summarize(rows, fell_t, ksx))
                     if i == 0:
                         with open(os.path.join(args.out, f"{os.path.basename(pol)}_{name}_s{s}_trial0.json"), "w") as f:
                             json.dump(rows, f)
@@ -315,7 +333,8 @@ def main():
                       f"kick-leg hip roll {agg['kick_hip_roll_max']:.0f} deg (goal {agg['kick_hip_roll_goal_max']:.0f}) | "
                       f"support hip roll err {agg['support_hip_roll_err_max']:.0f} deg, tau {agg['support_hip_roll_tau_max']:.1f} Nm, "
                       f"sat>=95% {100*agg['support_hip_roll_sat95_frac']:.0f}% | roll max {agg['roll_max']:.0f} | "
-                      f"R-kick {100*agg['kick_leg_R']:.0f}% | vball {agg['vball_max']:.2f}", flush=True)
+                      f"R-kick {100*agg['kick_leg_R']:.0f}% | vball {agg['vball_max']:.2f} | hold knee {agg['hold_knee_tau']:.2f} Nm "
+                      f"(sat {100*agg['hold_knee_sat']:.0f}%) leg tau2 {agg['hold_leg_tau2']:.1f}", flush=True)
     apply_model(sim)
     with open(os.path.join(args.out, "summary.json"), "w") as f:
         json.dump(summary, f, indent=1)

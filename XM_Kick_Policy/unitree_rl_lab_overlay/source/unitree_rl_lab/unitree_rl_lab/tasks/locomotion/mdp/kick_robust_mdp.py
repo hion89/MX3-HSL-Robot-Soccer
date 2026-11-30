@@ -854,3 +854,77 @@ def dc_limit_stats(env, env_ids) -> dict:
         out["sat95"] = st["sat_sum"] / st["n"]
         st["sat_sum"] = 0.0; st["n"] = 0.0
     return out
+
+
+# ============================================================================
+# V1-6R (2026-11-30) — 실물 34300 (QC 마찰 1.0) 시험 결과 반영.
+# ----------------------------------------------------------------------------
+# 실물: 킥 3 회 모두 넘어지지 않았지만, 킥 뒤 기본 자세로 서 있는 동안 오른쪽 무릎 전류가 0.8 → 1.25 → 2.4 A 로
+# 커져 Overload (0x20) 로 꺼졌다. 실물 러너는 트리거 뒤 kick_duration (2.0 / 3.0 s) 이 지나면 정책을 끊고
+# 기본 자세 목표로 바꾼다. 학습은 킥 뒤 3 s (kick_resolved) 까지 정책이 계속 제어해서 이 전환을 겪지 않는다.
+# R1: 킥 뒤 cut_delay (env 별 균등) 가 지나면 행동을 0 (= 기본 자세 목표) 으로 바꾸고, 그 구간 다리 토크 제곱에 벌점.
+#     MuJoCo 34300 은 시작 1.24 s 에 공에 닿는다 → 실물 2.0 / 3.0 s 설정에서 킥 뒤 0.8 / 1.8 s 에 끊긴다.
+# ============================================================================
+class PostKickCutAction(FilteredProfileVelocityJointPositionAction):
+    """킥 감지 (env.kick_time_s) 뒤 cut_delay 가 지나면 정책 출력을 버리고 기본 자세 목표를 낸다 (실물 러너의 kick_done)."""
+
+    cfg: "PostKickCutActionCfg"
+
+    def __init__(self, cfg, env):
+        super().__init__(cfg, env)
+        n = env.num_envs
+        self._cut_delay = torch.zeros(n, device=env.device)
+        self._sample_cut(torch.arange(n, device=env.device))
+        env.post_kick_cut = torch.zeros(n, dtype=torch.bool, device=env.device)
+
+    def _sample_cut(self, env_ids):
+        self._cut_delay[env_ids] = torch.empty(len(env_ids), device=self._env.device).uniform_(*self.cfg.cut_delay_range)
+
+    def process_actions(self, actions: torch.Tensor):
+        env = self._env
+        if hasattr(env, "kick_time_s"):
+            el = kick_clock_s(env) - env.kick_time_s
+            cut = (env.kick_time_s >= 0) & (el >= self._cut_delay)
+        else:
+            cut = torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
+        env.post_kick_cut = cut
+        if torch.any(cut):
+            actions = torch.where(cut.unsqueeze(1), torch.zeros_like(actions), actions)
+            self._filt = torch.where(cut.unsqueeze(1), torch.zeros_like(self._filt), self._filt)
+        super().process_actions(actions)
+
+    def reset(self, env_ids=None):
+        super().reset(env_ids)
+        if env_ids is None:
+            env_ids = torch.arange(self._env.num_envs, device=self._env.device)
+        elif not isinstance(env_ids, torch.Tensor):
+            env_ids = torch.as_tensor(env_ids, device=self._env.device)
+        if len(env_ids) == 0:
+            return
+        self._sample_cut(env_ids)
+        self._env.post_kick_cut[env_ids] = False
+
+
+@configclass
+class PostKickCutActionCfg(FilteredProfileVelocityJointPositionActionCfg):
+    class_type: type = PostKickCutAction
+    cut_delay_range: tuple[float, float] = (0.7, 1.9)
+    """[s] 킥 감지 뒤 기본 자세로 바꾸기까지. 실물 kick_duration 2.0 / 3.0 s ↔ 약 0.8 / 1.8 s."""
+
+
+def post_cut_torque_sq(env, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    """R1: 기본 자세로 바뀐 뒤 (env.post_kick_cut) 다리 관절 토크 제곱합 [N²m²]. 그 전에는 0."""
+    _require_resolved(asset_cfg, "joint_ids", "post_cut_torque_sq")
+    if not hasattr(env, "post_kick_cut"):
+        return torch.zeros(env.num_envs, device=env.device)
+    tau = env.scene[asset_cfg.name].data.applied_torque[:, asset_cfg.joint_ids]
+    return torch.square(tau).sum(dim=1) * env.post_kick_cut.float()
+
+
+def metric_post_cut_knee_tau(env, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    """기록용: 기본 자세 구간의 무릎 |토크| 최대 [N·m] (구간 밖 env 는 0). TensorBoard 평균은 구간 비율이 섞인 값이다."""
+    _require_resolved(asset_cfg, "joint_ids", "metric_post_cut_knee_tau")
+    if not hasattr(env, "post_kick_cut"):
+        return torch.zeros(env.num_envs, device=env.device)
+    tau = env.scene[asset_cfg.name].data.applied_torque[:, asset_cfg.joint_ids].abs().max(dim=1).values
+    return tau * env.post_kick_cut.float()
