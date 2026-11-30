@@ -859,3 +859,11 @@ QC 모델과 기존 모델의 높은 마찰 비교 (2026-11-27 11:00, dxl_real 2
   - 24 회라 5 %p 안팎 차이는 잡음 범위다.
 - 종합 판단: 1순위 34300 (공 속도 3.6~3.7 m/s, 매우 높은 마찰에서도 강함). 2순위 33000 (무작위 외력에 가장 강하고 몸 roll·디딤발 포화가 가장 작지만, Isaac 게이트의 킥 성공률·저마찰 넘어짐이 약함). 3순위 34700.
 - 실물 적용 없음. 로봇은 꺼져 있었고 kick_push_31800, 세기 1.0 그대로다.
+
+### 로봇 설치: V1-6QC 6개 (2026-11-30)
+
+사용자 요청으로 QC 통과 모델 6개를 robo04 에 설치했다 (`XM_Kick_Policy/policy/robot_named_20261130/install_qc_kicks.sh`).
+- 파일: kick_qc_mu045_32000, kick_qc_mu0525_32200, kick_qc_mu06_33000, kick_qc_mu08_34200, kick_qc_mu10_34300, kick_qc_mu11_34700.
+- 킥 선택: kick_push_31800 → kick_qc_mu10_34300. 백업은 `~/incoming/kick_qc_backup_Atfj6r` 다.
+- 빌드된 share 의 해시 6개가 PC 와 같음을 확인했다.
+- 러너·start.sh 는 실행하지 않았고, 모터 구동과 initialpose 발행도 하지 않았다. 킥 세기는 launch 의 기존 값 그대로다.
