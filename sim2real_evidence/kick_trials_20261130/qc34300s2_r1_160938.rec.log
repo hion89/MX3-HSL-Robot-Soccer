@@ -1,0 +1,18 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796022578.701667097] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796022578.708293350] [rosbag2_storage]: Opened database 'qc34300s2_r1_160938/qc34300s2_r1_160938_0.db3' for READ_WRITE.
+[INFO] [1796022578.718682710] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796022578.718692982] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1796022578.719115376] [rosbag2_recorder]: Recording...
+[INFO] [1796022578.831134418] [rosbag2_recorder]: Subscribed to topic '/joint_goals'
+[INFO] [1796022578.845777249] [rosbag2_recorder]: Subscribed to topic '/kick_done'
+[INFO] [1796022578.851555740] [rosbag2_recorder]: Subscribed to topic '/robot_state'
+[INFO] [1796022578.956654079] [rosbag2_recorder]: Subscribed to topic '/joint_states'
+[INFO] [1796022578.960831706] [rosbag2_recorder]: Subscribed to topic '/kick_trigger'
+[INFO] [1796022578.971795116] [rosbag2_recorder]: Subscribed to topic '/motor_diagnostics'
+[INFO] [1796022578.985496322] [rosbag2_recorder]: Subscribed to topic '/motor_fast'
+[INFO] [1796022579.700405556] [rosbag2_recorder]: Subscribed to topic '/imu/data'
+[INFO] [1796022579.705387327] [rosbag2_recorder]: Subscribed to topic '/imu/projected_gravity'
+[INFO] [1796022579.705549352] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1796022597.939181905] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796022597.941050815] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1796022597.941291341] [rosbag2_recorder]: Recording stopped

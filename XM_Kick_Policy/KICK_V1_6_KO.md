@@ -920,3 +920,20 @@ QC 모델과 기존 모델의 높은 마찰 비교 (2026-11-27 11:00, dxl_real 2
 - PWM 95 % 이상: 매 회 0.7 s 부근에 여러 관절이 짧게 걸린다. r2·r3 는 왼쪽 무릎·발목 pitch, 오른쪽 골반 pitch 가 2.2~2.6 s 까지 다시 걸렸다.
 - r2·r3 는 킥 구동 (3.0 s) 이 아직 진행 중인 2.5 s 부근, 차고 난 뒤 자세를 되찾는 구간에서 넘어졌다.
 - 마지막에 정지 버튼으로 STOPPED 였다. 시험 뒤 launch 를 끄고 kick_qc_mu10_34300 으로 바꿨다 (백업 `~/incoming/kick_qc_backup_dmAgk5`).
+
+### kick_qc_mu10_34300 연속 시험과 오른쪽 무릎 Overload (2026-11-30 16:05~16:11, robo04, kick_duration 3.0 s)
+
+킥 3 회는 모두 넘어지지 않았다. 세 번 모두 3.0 s 킥 구동을 끝냈고, 킥 동안 robot_state 는 NORMAL 이었다.
+- qc34300s_r1 (16:05:31): roll 최대 13°, pitch 최대 10°.
+- qc34300s2_r1 (16:09:38): roll 최대 13°, pitch 최대 21°.
+- qc34300s2_r2 (16:10:20): roll 최대 13°, pitch 최대 21°.
+
+두 번 다 킥 뒤 서 있는 동안 오른쪽 무릎 (id 6, r_knee_pitch_joint) 이 Hardware Error 0x20 (Overload) 으로 꺼졌다.
+- 1차: 16:05:5x 에 넘어진 뒤 16:05:59 에 fall_manager 가 MOTOR_FAULT 를 냈다. base 로그에 `HW error id=6 status=0x20(Overload)` 가 있다. 사용자가 "모터 죽었어" 라고 했던 때다.
+- 2차: 킥이 끝나고 약 17 s 서 있다가 16:10:45.5 에 넘어졌다. 16:10:48 에 MOTOR_FAULT r_knee(0x20) 이 났고, 16:10:51 에 REBOOT 했다.
+- 통신: 넘어지기 시작한 뒤 (IMU gyro 급증 16:10:45.5) 에 SyncRead "no status packet" 이 3 회 났다 (45.86~46.10 s). 그 전 16:10:37~39 에도 3 회 있었다. 전체 실패율은 0.13 % 이고, bag 의 /motor_fast 에는 100 ms 이상 끊긴 구간이 없다. 신호가 먼저 끊겼다기보다 무릎 모터가 Overload 로 토크를 잃어 쓰러진 쪽으로 보인다.
+- 원인 후보: 킥마다 서 있는 자세의 오른쪽 무릎 부하가 커졌다 (/motor_fast).
+  - 킥 전: PWM 15 %, 0.8 A
+  - 1 회 뒤: PWM 24 %, 1.25 A
+  - 2 회 뒤: PWM 49 %, 2.4 A 가 계속됨
+  - 킥 뒤 기본 자세로 돌아갈 때 발 위치가 바뀌어, 오른쪽 무릎이 체중을 많이 받는 자세로 서 있게 된 것으로 보인다. 연속 부하로 Overload 가 걸렸다.
