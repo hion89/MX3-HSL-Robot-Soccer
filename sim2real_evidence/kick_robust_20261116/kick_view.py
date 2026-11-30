@@ -41,6 +41,9 @@ def main():
     ap.add_argument("--push", type=float, default=0.0, help="킥 디딤발 쪽 외력 N (0 = 없음, 0.5 s, 벌림 40° 에서 시작)")
     ap.add_argument("--rand-push", type=float, default=0.0,
                     help="킥 중 무작위 외력 N (방향·시점·지속 무작위, kick_real_compare 와 같은 규칙). 빨간 화살표로 표시")
+    ap.add_argument("--ball-x", type=float, default=0.35, help="정책에 주는 공 거리 [m] (실물 ball_pos_b_x)")
+    ap.add_argument("--ball-true-x", type=float, default=None, help="실제로 놓는 공 거리 [m] (없으면 --ball-x)")
+    ap.add_argument("--kick-s", type=float, default=2.0, help="킥 구동 시간 [s] (실물 kick_duration)")
     args = ap.parse_args()
     import onnxruntime as ort
     sess = ort.InferenceSession(args.policy, providers=["CPUExecutionProvider"])
@@ -60,7 +63,7 @@ def main():
     cam.distance, cam.elevation = 1.2, -12.0
     view = {"az": 0.0, "paused": False}   # 상대 방위: 0 = 로봇 정면에서 봄
     name = args.policy.replace(chr(92), "/").split("/")[-1].removesuffix(".onnx")
-    win = f"{name} push {args.push:g}N rp {args.rand_push:g}N mu x{args.mu_scale:g}{' DXL' if args.dxl else ''} - q: quit, space: pause, 1/2/3: front/side/back"
+    win = f"{name} ball {args.ball_x:g}/{args.ball_true_x if args.ball_true_x is not None else args.ball_x:g}m push {args.push:g}N rp {args.rand_push:g}N mu x{args.mu_scale:g}{' DXL' if args.dxl else ''} - q: quit, space: pause, 1/2/3: front/side/back"
     cv2.namedWindow(win, cv2.WINDOW_NORMAL)
     cv2.resizeWindow(win, W, H)
     if args.pos:
@@ -120,8 +123,9 @@ def main():
     try:
         while True:
             info["text"] = (f"{args.policy.replace(chr(92), '/').split('/')[-1]}  strength {args.strength}  "
-                            f"push {args.push:g} N  rp {args.rand_push:g} N  mu x{args.mu_scale:g}{'  DXL' if args.dxl else ''}  seed {seed}")
-            rows, fell_t = kc.run(sim, sess, c, seed, 2.0, 1.5, 0.03, rand_N=args.rand_push)
+                            f"ball {args.ball_x:g}/{args.ball_true_x if args.ball_true_x is not None else args.ball_x:g} m  rp {args.rand_push:g} N  mu x{args.mu_scale:g}{'  DXL' if args.dxl else ''}  seed {seed}")
+            rows, fell_t = kc.run(sim, sess, c, seed, args.kick_s, 1.5, 0.03, ball_x=args.ball_x, rand_N=args.rand_push,
+                                  true_ball_x=args.ball_true_x)
             s = kc.summarize(rows, fell_t)
             rp = rows[0].get("rand_push", {})
             print(f"seed {seed}: push {rp.get('N', 0):g}N ang {rp.get('ang_deg', 0):.0f} t {rp.get('start', 0):.2f}s "

@@ -91,7 +91,7 @@ class RandPush:
 
 
 def run(sim, sess, c: ks.Cond, seed: int, kick_s: float, after_s: float, jitter: float, ball_x: float = 0.35,
-        rand_N: float = 0.0):
+        rand_N: float = 0.0, true_ball_x: float | None = None):
     rng = np.random.default_rng(seed)
     sim.apply_cond(c)
     sim.place(rng, c)
@@ -103,7 +103,7 @@ def run(sim, sess, c: ks.Cond, seed: int, kick_s: float, after_s: float, jitter:
     p0 = sim.d.xpos[sim.base].copy()
     # 실물처럼 공은 거의 정면 0.35 m. 놓는 오차만 jitter 로 준다.
     bel_b = np.array([ball_x, 0.0])
-    true_b = bel_b + rng.uniform(-jitter, jitter, 2)
+    true_b = np.array([ball_x if true_ball_x is None else true_ball_x, 0.0]) + rng.uniform(-jitter, jitter, 2)
     cy, sy = math.cos(yaw0), math.sin(yaw0)
     bw = p0[:2] + np.array([cy * true_b[0] - sy * true_b[1], sy * true_b[0] + cy * true_b[1]])
     sim.d.qpos[sim.bq:sim.bq + 3] = [bw[0], bw[1], 0.065]
