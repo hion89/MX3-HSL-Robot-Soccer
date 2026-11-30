@@ -922,3 +922,13 @@ class RobotV16R12EnvCfg(RobotV16QCEnvCfg):        # R1 (−0.05) + R2D
         super().__post_init__()
         _apply_r2(self, dxl_curve=True)
         _apply_r1(self, -0.05)
+
+
+# V1-6RL (2026-11-30 탐색 결과): 장기학습 2000 iteration. R1B (킥 뒤 기본 자세 + 토크 벌점 −0.1) + R2A (다리 강성·감쇠 ×0.5~1.0).
+#   Dynamixel 속도-토크 곡선 (R2D·R12) 은 학습 후반 킥·넘어짐이 무너져 뺐다. R1A (−0.03) 보다 R1B 가 실물 조건·외력에서 나았다.
+@configclass
+class RobotV16RLEnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_r2(self)
+        _apply_r1(self, -0.1)
