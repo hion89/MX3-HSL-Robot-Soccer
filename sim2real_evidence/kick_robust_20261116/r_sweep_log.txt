@@ -33,3 +33,8 @@
 [11-30 19:06:27] V1-6R 재평가 시작 (24 회)
 [11-30 19:08:46]   REF REF34300: kick 96% v 4.07 real_like 10.0% lowmu 38% push 13.7% | dxl1 fall 0% v 3.69 dxl0.6 fall 0% v 3.25 | hold knee 1.66 Nm sat 24% | roll 9 | rp10 fall 12% v 3.64
 [11-30 19:09:33] == RL 장기학습 run 2026-11-30_19-07-19_r_rl
+[11-30 19:10:59]   REF R1B_34500: kick 98% v 4.22 real_like 36.3% lowmu 58% push 30.5% | dxl1 fall 0% v 3.58 dxl0.6 fall 4% v 3.16 | hold knee 1.66 Nm sat 24% | roll 12 | rp10 fall 8% v 3.49
+[11-30 19:13:08]   REF R2D_34400: kick 97% v 3.92 real_like 31.3% lowmu 50% push 33.2% | dxl1 fall 0% v 3.93 dxl0.6 fall 0% v 3.75 | hold knee 1.66 Nm sat 24% | roll 10 | rp10 fall 8% v 3.87
+[11-30 19:15:17]   REF R2A_34600: kick 98% v 4.25 real_like 37.7% lowmu 67% push 34.8% | dxl1 fall 0% v 3.55 dxl0.6 fall 0% v 3.54 | hold knee 1.67 Nm sat 24% | roll 9 | rp10 fall 17% v 3.48
+[11-30 19:17:29]   REF R2A_34400: kick 96% v 3.78 real_like 16.3% lowmu 47% push 25.7% | dxl1 fall 0% v 2.96 dxl0.6 fall 0% v 3.20 | hold knee 1.67 Nm sat 24% | roll 12 | rp10 fall 29% v 2.71
+[11-30 19:17:29] R_REF_DONE
