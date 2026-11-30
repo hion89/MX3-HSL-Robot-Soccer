@@ -902,3 +902,11 @@ QC 모델과 기존 모델의 높은 마찰 비교 (2026-11-27 11:00, dxl_real 2
 - PWM 95 % 이상은 여러 관절에서 짧게 나왔다 (0.67~0.77 s 에 몰림, 오른쪽 골반 pitch 는 2.27 s 까지 6 샘플).
 - 공을 실제로 찼는지는 bag 으로 알 수 없다 (사용자 확인 필요).
 - 시험 뒤 사용자 요청대로 real_role_trial launch 를 SIGINT 로 끄고 kick_qc_mu08_34200 으로 바꿨다 (백업 `~/incoming/kick_qc_backup_evTBg4`).
+
+### kick_qc_mu08_34200 실물 1회차 (2026-11-30 15:50, robo04, kick_duration 3.0 s)
+
+- bag `qc34200_r1_154958`. 넘어졌다. 1.63 s 에 PROTECT 이고, 옆으로 (roll +133° 이상) 쓰러졌다. 스스로 일어나 8.1 s 에 NORMAL 이고, 14.1 s 에 정지 버튼으로 STOPPED 다.
+- 몸 roll 은 0.5~1.0 s 에 −15°, 1.0~1.5 s 에 +30° 다.
+- PWM 95 % 이상은 짧았다 (왼쪽 무릎 0.70~1.02 s 가 가장 길다).
+- 사용자 판단: 지금까지 1.1 (34700) 과 1.0 (34300) 이 가장 가망 있어 보인다.
+- 시험 뒤 launch 를 끄고 kick_qc_mu0525_32200 으로 바꿨다 (백업 `~/incoming/kick_qc_backup_UsLIqS`).
