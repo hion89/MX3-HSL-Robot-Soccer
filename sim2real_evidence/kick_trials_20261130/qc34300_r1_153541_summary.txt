@@ -1,0 +1,25 @@
+[INFO] [1796020572.411395720] [rosbag2_storage]: Opened database 'qc34300_r1_153541/qc34300_r1_153541_0.db3' for READ_ONLY.
+standing roll +0.2 pitch -2.8
+max |roll dev| -176.0 deg at 4.55s, max |pitch dev| -86.0 deg at 4.31s
+  0.0-0.5s roll   +0.5/  -0.0 pitch   +6.3/  -1.6
+  0.5-1.0s roll   +1.4/ -16.0 pitch   +6.5/  -3.8
+  1.0-1.5s roll   +4.8/  -5.8 pitch   +5.1/  -5.8
+  1.5-2.0s roll  +17.2/  -6.2 pitch   +1.7/ -47.5
+  2.0-2.5s roll  +70.6/ -70.6 pitch  -48.3/ -83.2
+  2.5-3.0s roll  +40.9/  -7.6 pitch  -80.8/ -84.2
+  3.0-4.0s roll  +30.4/  -5.6 pitch  -72.1/ -84.5
+  4.0-6.0s roll   -1.0/-176.0 pitch  -22.5/ -86.0
+r_pelvis_roll_joint    goal dev max  +30.2 @0.63s | actual dev max  +25.8 @0.90s
+l_pelvis_roll_joint    goal dev max  -31.2 @1.33s | actual dev max  -33.8 @1.36s
+r_pelvis_pitch_joint   goal dev max  +30.8 @1.71s | actual dev max  +24.7 @1.62s
+l_pelvis_pitch_joint   goal dev max  -46.0 @1.39s | actual dev max  -41.2 @1.48s
+kick_done: [7.41, 7.41]
+robot_state: [(-2.21, 'NORMAL'), (1.99, 'PROTECT'), (3.69, 'STANDING_UP'), (7.29, 'RECOVERING'), (7.39, 'NORMAL')]
+diag 0.20s: {"stamp": 1796020545.2667499, "motors": [{"id": 1, "name": "l_ankle_roll_joint", "pwm": 25, "current_ma": 96.8, "voltage_v": 11.9, "temp_c": 32, "hw_error": 0}, {"id": 2, "name": "r_ankle_roll_joint", "pwm": -32, "current_ma": -153.3, "voltage_v": 12.0, "temp_c": 31, "hw_error": 0}, {"id": 3, "name": "l_ankle_pitch_joint", "pwm": -100, "current_ma": -548.8, "voltage_v": 11.8, "temp_c": 31, "hw_err
+diag 0.70s: {"stamp": 1796020545.7668111, "motors": [{"id": 1, "name": "l_ankle_roll_joint", "pwm": -650, "current_ma": -1336.9, "voltage_v": 10.9, "temp_c": 31, "hw_error": 0}, {"id": 2, "name": "r_ankle_roll_joint", "pwm": 5, "current_ma": -199.1, "voltage_v": 11.1, "temp_c": 32, "hw_error": 0}, {"id": 3, "name": "l_ankle_pitch_joint", "pwm": -100, "current_ma": -247.5, "voltage_v": 10.8, "temp_c": 32, "hw_
+diag 1.20s: {"stamp": 1796020546.2696307, "motors": [{"id": 1, "name": "l_ankle_roll_joint", "pwm": -594, "current_ma": -16.1, "voltage_v": 11.7, "temp_c": 32, "hw_error": 0}, {"id": 2, "name": "r_ankle_roll_joint", "pwm": 180, "current_ma": -269.0, "voltage_v": 11.7, "temp_c": 32, "hw_error": 0}, {"id": 3, "name": "l_ankle_pitch_joint", "pwm": 662, "current_ma": 287.8, "voltage_v": 11.7, "temp_c": 32, "hw_er
+diag 1.70s: {"stamp": 1796020546.767616, "motors": [{"id": 1, "name": "l_ankle_roll_joint", "pwm": 218, "current_ma": -35.0, "voltage_v": 11.7, "temp_c": 31, "hw_error": 0}, {"id": 2, "name": "r_ankle_roll_joint", "pwm": -413, "current_ma": 172.2, "voltage_v": 11.8, "temp_c": 32, "hw_error": 0}, {"id": 3, "name": "l_ankle_pitch_joint", "pwm": -463, "current_ma": -277.1, "voltage_v": 11.7, "temp_c": 32, "hw_er
+diag 2.20s: {"stamp": 1796020547.2675815, "motors": [{"id": 1, "name": "l_ankle_roll_joint", "pwm": -13, "current_ma": -26.9, "voltage_v": 11.9, "temp_c": 32, "hw_error": 0}, {"id": 2, "name": "r_ankle_roll_joint", "pwm": -19, "current_ma": 18.8, "voltage_v": 12.0, "temp_c": 32, "hw_error": 0}, {"id": 3, "name": "l_ankle_pitch_joint", "pwm": 6, "current_ma": -102.2, "voltage_v": 11.9, "temp_c": 31, "hw_error"
+diag 2.70s: {"stamp": 1796020547.7655663, "motors": [{"id": 1, "name": "l_ankle_roll_joint", "pwm": -7, "current_ma": 0.0, "voltage_v": 11.9, "temp_c": 32, "hw_error": 0}, {"id": 2, "name": "r_ankle_roll_joint", "pwm": 6, "current_ma": 0.0, "voltage_v": 11.9, "temp_c": 31, "hw_error": 0}, {"id": 3, "name": "l_ankle_pitch_joint", "pwm": 18, "current_ma": 80.7, "voltage_v": 11.9, "temp_c": 31, "hw_error": 0}, {
+diag 3.20s: {"stamp": 1796020548.2715442, "motors": [{"id": 1, "name": "l_ankle_roll_joint", "pwm": -7, "current_ma": -8.1, "voltage_v": 11.9, "temp_c": 31, "hw_error": 0}, {"id": 2, "name": "r_ankle_roll_joint", "pwm": 6, "current_ma": 0.0, "voltage_v": 11.9, "temp_c": 31, "hw_error": 0}, {"id": 3, "name": "l_ankle_pitch_joint", "pwm": 18, "current_ma": 75.3, "voltage_v": 11.9, "temp_c": 32, "hw_error": 0}, 
+diag 3.70s: {"stamp": 1796020548.767516, "motors": [{"id": 1, "name": "l_ankle_roll_joint", "pwm": -7, "current_ma": -8.1, "voltage_v": 11.3, "temp_c": 32, "hw_error": 0}, {"id": 2, "name": "r_ankle_roll_joint", "pwm": 6, "current_ma": 0.0, "voltage_v": 11.3, "temp_c": 31, "hw_error": 0}, {"id": 3, "name": "l_ankle_pitch_joint", "pwm": 174, "current_ma": 527.2, "voltage_v": 11.3, "temp_c": 32, "hw_error": 0},
