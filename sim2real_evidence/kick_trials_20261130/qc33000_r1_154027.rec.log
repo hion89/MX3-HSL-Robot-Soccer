@@ -1,0 +1,14 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796020828.169094487] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796020828.174965360] [rosbag2_storage]: Opened database 'qc33000_r1_154027/qc33000_r1_154027_0.db3' for READ_WRITE.
+[INFO] [1796020828.196834881] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796020828.199922402] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1796020828.209489104] [rosbag2_recorder]: Subscribed to topic '/kick_trigger'
+[INFO] [1796020828.218368423] [rosbag2_recorder]: Subscribed to topic '/kick_done'
+[INFO] [1796020828.228170268] [rosbag2_recorder]: Subscribed to topic '/joint_goals'
+[INFO] [1796020828.235947345] [rosbag2_recorder]: Subscribed to topic '/robot_state'
+[INFO] [1796020828.248564799] [rosbag2_recorder]: Subscribed to topic '/imu/projected_gravity'
+[INFO] [1796020828.253465849] [rosbag2_recorder]: Subscribed to topic '/imu/data'
+[INFO] [1796020828.256102956] [rosbag2_recorder]: Recording...
+[INFO] [1796020850.124021563] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796020850.125956216] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1796020850.126125149] [rosbag2_recorder]: Recording stopped
