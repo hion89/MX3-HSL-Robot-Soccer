@@ -98,3 +98,28 @@
 [12-01 18:38:39]   S2H 35500: kick 0% v 2.08 real_like 0.7% lowmu 2% push 0.7% | dxl1 fall 0% v 0.00 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.0 | roll 1 supsat 0% | rp10 fall 33%
 [12-01 18:38:42]   S2H 35500: 끌림 R 1.8 L 1.6 cm, 스윙 최저 R +nan L +nan cm
 [12-01 18:41:49] == S3 장기학습 run 2026-12-01_18-41-04_r_s3
+[12-01 18:55:21]   S3 34500: kick 96% v 3.97 real_like 7.7% lowmu 23% push 13.9% | dxl1 fall 0% v 3.21 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 7.5 | roll 13 supsat 17% | rp10 fall 58%
+[12-01 18:55:24]   S3 34500: 끌림 R 12.8 L 13.4 cm, 스윙 최저 R +0.3 L +0.8 cm
+[12-01 19:05:55]   S3 34700: kick 95% v 3.20 real_like 1.0% lowmu 4% push 2.1% | dxl1 fall 0% v 2.56 dxl0.6 fall 0% | hold knee 1.68 Nm sat 24% tau2 6.7 | roll 11 supsat 10% | rp10 fall 33%
+[12-01 19:05:58]   S3 34700: 끌림 R 7.4 L 12.8 cm, 스윙 최저 R +0.6 L +0.5 cm
+[12-01 19:16:17]   S3 34900: kick 50% v 2.27 real_like 40.0% lowmu 42% push 40.1% | dxl1 fall 100% v 0.00 dxl0.6 fall 0% | hold knee 0.30 Nm sat -38% tau2 3.3 | roll 11 supsat 5% | rp10 fall 92%
+[12-01 19:16:18]   S3 34900: 끌림 R 12.4 L 9.3 cm, 스윙 최저 R +1.7 L +1.1 cm
+[12-01 19:27:14]   S3 35100: kick 22% v 0.85 real_like 99.7% lowmu 100% push 99.3% | dxl1 fall 100% v 0.01 dxl0.6 fall 100% | hold knee -1.00 Nm sat -100% tau2 -1.0 | roll 9 supsat 9% | rp10 fall 100%
+[12-01 19:27:15]   S3 35100: 끌림 R 1.9 L 12.3 cm, 스윙 최저 R +1.5 L +2.3 cm
+[12-01 19:27:15]   S3: 킥 성공 85% 미만 두 번 연속 - 학습 중단
+[12-01 19:27:15] S3_LONG_DONE
+[12-01 19:28:30] V1-6R 재평가 시작 (24 회)
+[12-01 19:28:30] == S3L 장기학습 run 2026-12-01_19-27-48_r_s3l
+[12-01 19:30:45]   REF S3_34700: kick 95% v 3.20 real_like 1.0% lowmu 4% push 2.1% | dxl1 fall 0% v 2.59 dxl0.6 fall 0% v 2.73 | hold knee 1.68 Nm sat 24% | roll 11 | rp10 fall 38% v 2.46
+[12-01 19:32:58]   REF S2_34900: kick 83% v 3.77 real_like 16.7% lowmu 28% push 16.0% | dxl1 fall 0% v 3.82 dxl0.6 fall 0% v 3.70 | hold knee 1.68 Nm sat 24% | roll 9 | rp10 fall 8% v 3.69
+[12-01 19:32:58] R_REF_DONE
+[12-01 19:42:02]   S3L 34500: kick 92% v 3.98 real_like 26.7% lowmu 52% push 29.9% | dxl1 fall 0% v 3.03 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 7.1 | roll 11 supsat 24% | rp10 fall 58%
+[12-01 19:42:04]   S3L 34500: 끌림 R 7.5 L 10.1 cm, 스윙 최저 R +0.2 L +1.0 cm
+[12-01 19:52:33]   S3L 34700: kick 96% v 4.04 real_like 21.0% lowmu 37% push 24.8% | dxl1 fall 25% v 2.66 dxl0.6 fall 0% | hold knee 1.33 Nm sat 9% tau2 5.5 | roll 32 supsat 16% | rp10 fall 50%
+[12-01 19:52:36]   S3L 34700: 끌림 R 13.0 L 12.4 cm, 스윙 최저 R +0.3 L +1.1 cm
+[12-01 20:03:05]   S3L 34900: kick 79% v 4.05 real_like 29.7% lowmu 40% push 31.2% | dxl1 fall 0% v 3.36 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 7.3 | roll 9 supsat 10% | rp10 fall 8%
+[12-01 20:03:08]   S3L 34900: 끌림 R 10.8 L 17.4 cm, 스윙 최저 R +0.2 L +0.5 cm
+[12-01 20:13:38]   S3L 35100: kick 52% v 2.56 real_like 30.3% lowmu 43% push 23.5% | dxl1 fall 0% v 3.55 dxl0.6 fall 0% | hold knee 1.71 Nm sat 25% tau2 8.6 | roll 10 supsat 7% | rp10 fall 50%
+[12-01 20:13:41]   S3L 35100: 끌림 R 13.1 L 17.1 cm, 스윙 최저 R +0.1 L +0.5 cm
+[12-01 20:13:41]   S3L: 킥 성공 85% 미만 두 번 연속 - 학습 중단
+[12-01 20:13:41] S3L_LONG_DONE

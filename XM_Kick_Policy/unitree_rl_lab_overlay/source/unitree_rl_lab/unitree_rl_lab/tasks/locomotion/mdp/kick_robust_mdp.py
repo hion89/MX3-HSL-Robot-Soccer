@@ -1046,3 +1046,42 @@ def kick_swing_clear_bonus(env, target_h: float = 0.025, v_min: float = 0.3, fn_
     clear = z - z.min(dim=1, keepdim=True).values
     m = ((fn < fn_threshold) & (v_to > v_min) & (d < near)).float()
     return (torch.clamp(clear / target_h, 0.0, 1.0) * m).sum(dim=1) * _kick_window(env, post_s).float()
+
+
+# ============================================================================
+# V1-6S4 (2026-12-01): S3·S3L 은 킥 전 (kick_time_s < 0) 동안 보너스가 계속 열려 있어, 공 옆에서 발을 띄워 휘두르기만
+# 하고 차지 않는 쪽으로 무너졌다. 킥이 실제로 일어난 순간 (공 속도 임계 → kick_time_s 기록) 에 한 번만,
+# 그 직전 휘두름 동안의 최저 발 높이로 min(높이 / target_h, 1) 을 준다. 차지 않으면 0.
+# ============================================================================
+def kick_strike_clear_bonus(env, target_h: float = 0.025, v_min: float = 0.3, fn_threshold: float = 1.0,
+                            near: float = 0.35,
+                            sensor_cfg: SceneEntityCfg = SceneEntityCfg("contact_forces"),
+                            asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+                            ball_cfg: SceneEntityCfg = SceneEntityCfg("ball")) -> torch.Tensor:
+    n, dev = env.num_envs, env.device
+    if not hasattr(env, "_s4_min_clear"):
+        env._s4_min_clear = torch.full((n,), float("inf"), device=dev)
+        env._s4_paid = torch.zeros(n, dtype=torch.bool, device=dev)
+    fresh = env.episode_length_buf <= 1
+    env._s4_min_clear[fresh] = float("inf")
+    env._s4_paid[fresh] = False
+    z, v, fn = _feet_state(env, sensor_cfg, asset_cfg)
+    robot = env.scene[asset_cfg.name]
+    p = robot.data.body_pos_w[:, asset_cfg.body_ids, :2]
+    vel = robot.data.body_lin_vel_w[:, asset_cfg.body_ids, :2]
+    to_ball = env.scene[ball_cfg.name].data.root_pos_w[:, None, :2] - p
+    d = torch.linalg.norm(to_ball, dim=-1)
+    v_to = (vel * to_ball).sum(dim=-1) / d.clamp(min=1e-3)
+    clear = z - z.min(dim=1, keepdim=True).values
+    m = (fn < fn_threshold) & (v_to > v_min) & (d < near)
+    before = getattr(env, "kick_time_s", torch.full((n,), -1.0, device=dev)) < 0
+    cur = torch.where(m, clear, torch.full_like(clear, float("inf"))).min(dim=1).values
+    env._s4_min_clear = torch.where(before, torch.minimum(env._s4_min_clear, cur), env._s4_min_clear)
+    if not hasattr(env, "kick_time_s"):
+        return torch.zeros(n, device=dev)
+    el = kick_clock_s(env) - env.kick_time_s
+    fire = (env.kick_time_s >= 0) & (el < 1.5 * env.step_dt) & ~env._s4_paid
+    env._s4_paid = env._s4_paid | fire
+    mc = env._s4_min_clear
+    val = torch.where(torch.isfinite(mc), torch.clamp(mc / target_h, 0.0, 1.0), torch.zeros_like(mc))
+    return val * fire.float() / env.step_dt   # 한 번 주는 값 (보상 관리자가 dt 를 곱한다)

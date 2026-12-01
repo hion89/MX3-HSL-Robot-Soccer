@@ -1040,3 +1040,35 @@ class RobotV16S3EnvCfg(RobotV16QCEnvCfg):
     def __post_init__(self):
         super().__post_init__()
         _apply_s3(self)
+
+
+# V1-6S3L (2026-12-01): S3 (+3.0, 200 iteration 램프) 는 34700 에서 실물 조건이 가장 좋았지만 (real_like 1 %, push 2 %)
+#   34900 부터 킥이 무너졌다 (학습 kick_resolved 0.64 → 0.02). 보너스 +1.0, 약 800 iteration 동안 천천히 올린다.
+@configclass
+class RobotV16S3LEnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_s3(self, w_bonus=1.0, ramp_steps=19200)
+
+
+# V1-6S4 (2026-12-01): S3·S3L 은 킥 전 보너스를 차지 않고 받아 무너졌다. 킥 순간 한 번, 직전 휘두름의 최저 발 높이로
+#   보너스 (+0.5, 한 번 최대 0.5) 를 준다. 34300 에서 시작, 약 400 iteration 동안 올린다.
+def _apply_s4(cfg, w_bonus=0.5, w_knee=-0.1, ramp_steps=9600):
+    _apply_s(cfg, w_swing=0.0, w_drag=0.0, w_knee=w_knee)
+    for name in ("swing_foot_low", "foot_drag"):
+        delattr(cfg.rewards, name)
+        delattr(cfg.curriculum, f"{name}_w")
+    cfg.rewards.kick_strike_clear_bonus = RewTerm(
+        func=kr.kick_strike_clear_bonus, weight=0.0,
+        params={"target_h": 0.025, "v_min": 0.3, "fn_threshold": 1.0, "near": 0.35,
+                "sensor_cfg": _feet_sensor(), "asset_cfg": _feet_asset(), "ball_cfg": SceneEntityCfg("ball")})
+    cfg.curriculum.kick_strike_clear_bonus_w = CurrTerm(
+        func=kr.ramp_reward_weight, params={"term_name": "kick_strike_clear_bonus", "target": w_bonus, "ramp_steps": ramp_steps})
+    _k_reattach_gate(cfg)
+
+
+@configclass
+class RobotV16S4EnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_s4(self)

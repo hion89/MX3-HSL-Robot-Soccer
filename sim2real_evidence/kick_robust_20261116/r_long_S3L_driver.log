@@ -1,0 +1,11 @@
+[12-01 19:28:30] == S3L 장기학습 run 2026-12-01_19-27-48_r_s3l
+[12-01 19:42:02]   S3L 34500: kick 92% v 3.98 real_like 26.7% lowmu 52% push 29.9% | dxl1 fall 0% v 3.03 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 7.1 | roll 11 supsat 24% | rp10 fall 58%
+[12-01 19:42:04]   S3L 34500: 끌림 R 7.5 L 10.1 cm, 스윙 최저 R +0.2 L +1.0 cm
+[12-01 19:52:33]   S3L 34700: kick 96% v 4.04 real_like 21.0% lowmu 37% push 24.8% | dxl1 fall 25% v 2.66 dxl0.6 fall 0% | hold knee 1.33 Nm sat 9% tau2 5.5 | roll 32 supsat 16% | rp10 fall 50%
+[12-01 19:52:36]   S3L 34700: 끌림 R 13.0 L 12.4 cm, 스윙 최저 R +0.3 L +1.1 cm
+[12-01 20:03:05]   S3L 34900: kick 79% v 4.05 real_like 29.7% lowmu 40% push 31.2% | dxl1 fall 0% v 3.36 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 7.3 | roll 9 supsat 10% | rp10 fall 8%
+[12-01 20:03:08]   S3L 34900: 끌림 R 10.8 L 17.4 cm, 스윙 최저 R +0.2 L +0.5 cm
+[12-01 20:13:38]   S3L 35100: kick 52% v 2.56 real_like 30.3% lowmu 43% push 23.5% | dxl1 fall 0% v 3.55 dxl0.6 fall 0% | hold knee 1.71 Nm sat 25% tau2 8.6 | roll 10 supsat 7% | rp10 fall 50%
+[12-01 20:13:41]   S3L 35100: 끌림 R 13.1 L 17.1 cm, 스윙 최저 R +0.1 L +0.5 cm
+[12-01 20:13:41]   S3L: 킥 성공 85% 미만 두 번 연속 - 학습 중단
+[12-01 20:13:41] S3L_LONG_DONE
