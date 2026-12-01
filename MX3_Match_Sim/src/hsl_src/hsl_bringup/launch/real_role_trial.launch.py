@@ -13,7 +13,7 @@ def generate_launch_description():
     hsl = get_package_share_directory('hsl_bringup')
     bringup = get_package_share_directory('humanoid_bringup')
     walking = os.path.join(hsl, 'models', 'walk_v0_6_13500.onnx')
-    kicking = os.path.join(hsl, 'models', 'kick_rl_35500.onnx')
+    kicking = os.path.join(hsl, 'models', 'kick_qc_mu10_34300.onnx')
     for path in (walking, kicking):
         if not os.path.isfile(path):
             raise RuntimeError('Model missing: ' + path)
