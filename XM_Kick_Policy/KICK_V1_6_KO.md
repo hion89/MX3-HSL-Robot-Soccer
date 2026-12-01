@@ -1040,3 +1040,14 @@ MuJoCo 에서는 공이 가까울수록 오히려 약하게 맞고, 0.30~0.40 m 
 - `kicking` 은 kick_qc_mu10_34300 → kick_rl_35500 으로 바꿨다. kick_duration 3.0, 세기 1.0 은 그대로다.
 - 저장소 hsl_bringup 의 launch·models 도 로봇과 맞췄다.
 - start.sh 실행, 킥, initialpose 발행은 하지 않았다. 되돌리기는 `bash ~/incoming/robot_kick_models_20261130_r/install_r_kicks.sh kick_qc_mu10_34300` 이다.
+
+### kick_rl_35500 연속 3회 (2026-12-01 14:57~14:59, robo04, kick_duration 3.0 s, 세기 1.0): 3/3 넘어짐
+
+기록은 `sim2real_evidence/kick_trials_20261130/rl35500_r{1,2,3}_*` 에 있다 (db3 는 커밋하지 않음).
+- r1: 2.1 s 에 PROTECT 로 들어갔다. 0.5~1.0 s 에 roll −16°, 1.5~2.0 s 에 pitch −33° 였고, 그 뒤 −86° 까지 넘어졌다. 스스로 일어나 12.1 s 에 NORMAL 이 됐다.
+- r2: 1.68 s 에 PROTECT, 3.48 s 에 FALLEN 이 됐다. 1.0~1.5 s 에 pitch −24° 였고 1.5~2.0 s 에 roll −84°·pitch −79° 까지 갔다. kick_done 기록이 없다.
+- r3: 1.86 s 에 PROTECT 였다. 1.5~2.0 s 에 pitch −71° 였고, 7.4 s 에 NORMAL 로 돌아왔다가 12.6 s 에 STOPPED 가 됐다.
+- 세 번 모두 1.5~2.0 s 사이 pitch 방향으로 크게 기울며 넘어졌다. 34300 은 roll 이 13° 이하였다.
+- 사용자 관찰: 차는 발이 바닥에 걸려 킥에 실패했다. 하드웨어 오류 (hw_error) 는 없었다.
+- 사용자가 중단했다. 시리즈 스크립트는 세 번째 킥 뒤 안정 대기 중에 멈췄다 (SIGINT). start.sh 와 모델 선택은 그대로다 (kick_rl_35500).
+- 해석: MuJoCo 는 이 실패를 재현하지 못했다 (같은 조건 24회 넘어짐 0 %). 실물 잔디에서 발이 걸리는 현상, 곧 스윙 발 높이와 바닥 접촉 모델의 차이가 sim2real 차이의 새 후보다.
