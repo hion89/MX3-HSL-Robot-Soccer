@@ -928,3 +928,99 @@ def metric_post_cut_knee_tau(env, asset_cfg: SceneEntityCfg = SceneEntityCfg("ro
         return torch.zeros(env.num_envs, device=env.device)
     tau = env.scene[asset_cfg.name].data.applied_torque[:, asset_cfg.joint_ids].abs().max(dim=1).values
     return tau * env.post_kick_cut.float()
+
+
+# ============================================================================
+# V1-6S (2026-12-01) — 실물 kick_rl_35500 이 "차는 발이 바닥에 걸려" 3/3 넘어졌다.
+# MuJoCo 확인 (foot_scuff_compare.py): 34300·35500·34700 모두 스윙 중 발 최저 높이가 서 있을 때보다 0.2~0.8 cm 뿐이고,
+# 킥 구간에 한쪽 발이 바닥에 닿은 채 13~19 cm 를 끈다. 단단한 바닥에서는 문제가 없지만 잔디에서는 걸린다.
+# S1 스윙 발 높이: 닿지 않고 빠르게 (> v_min) 움직이는 발이 다른 발보다 target_h 아래면 (부족분 × 속도) 벌점.
+# S2 발 끌림: 닿은 (수직력 > fn_threshold) 발의 수평 속도가 v_min 을 넘는 만큼의 제곱 벌점.
+# S3 무릎 부하 균형: 기본 자세 구간 (post_kick_cut) 의 τL² + τR² + w_asym·(|τL| − |τR|)².
+# ============================================================================
+def _feet_state(env, sensor_cfg, asset_cfg):
+    _require_resolved(asset_cfg, "body_ids", "feet")
+    robot = env.scene[asset_cfg.name]
+    sensor = env.scene.sensors[sensor_cfg.name]
+    fids = asset_cfg.body_ids
+    z = robot.data.body_pos_w[:, fids, 2]
+    v = torch.linalg.norm(robot.data.body_lin_vel_w[:, fids, :2], dim=-1)
+    fn = sensor.data.net_forces_w[:, sensor_cfg.body_ids, 2]
+    return z, v, fn
+
+
+def swing_foot_low(env, target_h: float = 0.025, v_min: float = 0.3, fn_threshold: float = 1.0,
+                   sensor_cfg: SceneEntityCfg = SceneEntityCfg("contact_forces"),
+                   asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    """S1: Σ_발 relu(target_h − (z − z_min)) × v_xy, 발이 닿지 않고 v_xy > v_min 일 때 [m²/s]."""
+    z, v, fn = _feet_state(env, sensor_cfg, asset_cfg)
+    clear = z - z.min(dim=1, keepdim=True).values
+    swing = (fn < fn_threshold) & (v > v_min)
+    return (torch.relu(target_h - clear) * v * swing.float()).sum(dim=1)
+
+
+def foot_drag(env, v_min: float = 0.1, fn_threshold: float = 5.0,
+              sensor_cfg: SceneEntityCfg = SceneEntityCfg("contact_forces"),
+              asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    """S2: Σ_발 relu(v_xy − v_min)², 발이 바닥에 닿아 있을 때 [m²/s²]."""
+    z, v, fn = _feet_state(env, sensor_cfg, asset_cfg)
+    return (torch.square(torch.relu(v - v_min)) * (fn > fn_threshold).float()).sum(dim=1)
+
+
+def metric_swing_clear_cm(env, v_min: float = 0.3, fn_threshold: float = 1.0,
+                          sensor_cfg: SceneEntityCfg = SceneEntityCfg("contact_forces"),
+                          asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    """기록용: 스윙 중인 발의 다른 발 대비 높이 [cm] (스윙 발이 없으면 0)."""
+    z, v, fn = _feet_state(env, sensor_cfg, asset_cfg)
+    clear = z - z.min(dim=1, keepdim=True).values
+    swing = ((fn < fn_threshold) & (v > v_min)).float()
+    return 100.0 * (clear * swing).sum(dim=1) / swing.sum(dim=1).clamp(min=1.0)
+
+
+def post_cut_knee_balance(env, w_asym: float = 2.0, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    """S3: 기본 자세 구간의 τL² + τR² + w_asym·(|τL| − |τR|)² [N²m²]. asset_cfg 는 무릎 두 관절 (순서 무관)."""
+    _require_resolved(asset_cfg, "joint_ids", "post_cut_knee_balance")
+    if not hasattr(env, "post_kick_cut"):
+        return torch.zeros(env.num_envs, device=env.device)
+    tau = env.scene[asset_cfg.name].data.applied_torque[:, asset_cfg.joint_ids]
+    a = tau.abs()
+    val = torch.square(tau).sum(dim=1) + w_asym * torch.square(a[:, 0] - a[:, 1])
+    return val * env.post_kick_cut.float()
+
+
+# ============================================================================
+# V1-6S2 (2026-12-01): S1·S2 가 너무 약했다 (에피소드 보상 −0.0015 / −0.0035, 무릎 −0.05 대비 1/15~1/30).
+# 킥 구간 (킥 접촉 뒤 post_s 까지, 기본 자세 전환 전) 에만, 가장 빨리 움직이는 발 (= 차는 발) 에만 준다.
+# 높이 벌점은 v 를 곱하지 않고 0~1 로 정규화한다.
+# ============================================================================
+def _kick_window(env, post_s: float) -> torch.Tensor:
+    win = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
+    if hasattr(env, "kick_time_s"):
+        el = kick_clock_s(env) - env.kick_time_s
+        win = (env.kick_time_s < 0) | (el <= post_s)
+    if hasattr(env, "post_kick_cut"):
+        win = win & ~env.post_kick_cut
+    return win
+
+
+def _moving_foot(v: torch.Tensor) -> torch.Tensor:
+    return torch.nn.functional.one_hot(v.argmax(dim=1), v.shape[1]).float()
+
+
+def kick_foot_low(env, target_h: float = 0.025, v_min: float = 0.3, fn_threshold: float = 1.0, post_s: float = 0.3,
+                  sensor_cfg: SceneEntityCfg = SceneEntityCfg("contact_forces"),
+                  asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    """S2-1: 킥 구간, 가장 빠른 발이 떠서 v_xy > v_min 으로 움직일 때 relu(target_h − 높이) / target_h [0~1]."""
+    z, v, fn = _feet_state(env, sensor_cfg, asset_cfg)
+    clear = z - z.min(dim=1, keepdim=True).values
+    m = _moving_foot(v) * ((fn < fn_threshold) & (v > v_min)).float()
+    return (torch.relu(target_h - clear) / target_h * m).sum(dim=1) * _kick_window(env, post_s).float()
+
+
+def kick_foot_drag(env, v_min: float = 0.1, fn_threshold: float = 5.0, post_s: float = 0.3,
+                   sensor_cfg: SceneEntityCfg = SceneEntityCfg("contact_forces"),
+                   asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    """S2-2: 킥 구간, 가장 빠른 발이 닿은 채 미끄러질 때 relu(v_xy − v_min)² [m²/s²]."""
+    z, v, fn = _feet_state(env, sensor_cfg, asset_cfg)
+    m = _moving_foot(v) * (fn > fn_threshold).float()
+    return (torch.square(torch.relu(v - v_min)) * m).sum(dim=1) * _kick_window(env, post_s).float()

@@ -1,0 +1,1 @@
+ckpt_v16r__R1A_16-36-48_model_34700.onnx dxl_real_mu1_rp10N       s1.0: fall 50% (t 2.13 s, side 0.71) | kick-leg hip roll 34 deg (goal 47) | support hip roll err 34 deg, tau 6.7 Nm, sat>=95% 12% | roll max 84 | R-kick 42% | vball 3.69 | hold knee 0.36 Nm (sat -38%) leg tau2 4.1

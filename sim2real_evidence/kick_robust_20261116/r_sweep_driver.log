@@ -1,0 +1,32 @@
+[11-30 16:40:12] V1-6R 평가 시작
+[11-30 16:40:13] == R1A run 2026-11-30_16-36-48_r_r1a
+[11-30 16:45:38]   R1A 34400: kick 98% v 4.23 real_like 53.3% lowmu 65% push 50.7% | dxl1 fall 8% v 2.79 dxl0.6 fall 0% | hold knee 1.56 Nm sat 19% tau2 7.4 | roll 19 supsat 22% | rp10 fall 58%
+[11-30 16:51:04]   R1A 34500: kick 93% v 4.23 real_like 45.7% lowmu 58% push 49.2% | dxl1 fall 0% v 3.40 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 7.0 | roll 10 supsat 18% | rp10 fall 50%
+[11-30 16:55:25]   R1A 34600: kick 95% v 4.16 real_like 35.0% lowmu 59% push 46.1% | dxl1 fall 42% v 4.07 dxl0.6 fall 92% | hold knee -0.11 Nm sat -59% tau2 1.6 | roll 56 supsat 10% | rp10 fall 58%
+[11-30 17:00:48]   R1A 34700: kick 97% v 4.17 real_like 34.3% lowmu 52% push 41.6% | dxl1 fall 33% v 3.75 dxl0.6 fall 42% | hold knee 0.67 Nm sat -22% tau2 4.1 | roll 43 supsat 12% | rp10 fall 50%
+[11-30 17:03:50]   R1A 34800: 체크포인트 없음
+[11-30 17:04:51] == R1B run 2026-11-30_17-03-47_r_r1b
+[11-30 17:12:17]   R1B 34400: kick 96% v 4.13 real_like 37.3% lowmu 48% push 38.3% | dxl1 fall 0% v 3.70 dxl0.6 fall 8% | hold knee 1.56 Nm sat 19% tau2 6.9 | roll 15 supsat 19% | rp10 fall 33%
+[11-30 17:17:42]   R1B 34500: kick 98% v 4.22 real_like 36.3% lowmu 58% push 30.5% | dxl1 fall 0% v 3.53 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.2 | roll 12 supsat 16% | rp10 fall 8%
+[11-30 17:23:07]   R1B 34600: kick 97% v 3.89 real_like 44.0% lowmu 64% push 43.5% | dxl1 fall 0% v 3.04 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.6 | roll 12 supsat 19% | rp10 fall 58%
+[11-30 17:28:31]   R1B 34700: kick 96% v 4.09 real_like 18.0% lowmu 42% push 24.5% | dxl1 fall 100% v 2.62 dxl0.6 fall 0% | hold knee 0.33 Nm sat -38% tau2 2.6 | roll 109 supsat 17% | rp10 fall 92%
+[11-30 17:31:34]   R1B 34800: 체크포인트 없음
+[11-30 17:31:34] == R2A run 2026-11-30_17-30-51_r_r2a
+[11-30 17:39:02]   R2A 34400: kick 96% v 3.78 real_like 16.3% lowmu 47% push 25.7% | dxl1 fall 0% v 2.90 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 7.2 | roll 12 supsat 20% | rp10 fall 33%
+[11-30 17:44:25]   R2A 34500: kick 97% v 4.08 real_like 36.3% lowmu 63% push 35.9% | dxl1 fall 67% v 3.66 dxl0.6 fall 0% | hold knee 0.95 Nm sat -11% tau2 5.0 | roll 78 supsat 15% | rp10 fall 58%
+[11-30 17:49:50]   R2A 34600: kick 98% v 4.25 real_like 37.7% lowmu 67% push 34.8% | dxl1 fall 0% v 3.53 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 7.0 | roll 9 supsat 10% | rp10 fall 17%
+[11-30 17:55:15]   R2A 34700: kick 98% v 4.21 real_like 36.0% lowmu 58% push 37.9% | dxl1 fall 0% v 2.39 dxl0.6 fall 0% | hold knee 1.73 Nm sat 25% tau2 8.1 | roll 10 supsat 19% | rp10 fall 33%
+[11-30 17:58:17]   R2A 34800: 체크포인트 없음
+[11-30 17:58:17] == R2D run 2026-11-30_17-57-34_r_r2d
+[11-30 18:07:44]   R2D 34400: kick 97% v 3.92 real_like 31.3% lowmu 50% push 33.2% | dxl1 fall 0% v 3.85 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 7.3 | roll 10 supsat 12% | rp10 fall 8%
+[11-30 18:14:07]   R2D 34500: kick 93% v 3.60 real_like 41.7% lowmu 58% push 40.7% | dxl1 fall 33% v 3.89 dxl0.6 fall 100% | hold knee -0.11 Nm sat -59% tau2 1.9 | roll 41 supsat 13% | rp10 fall 58%
+[11-30 18:20:29]   R2D 34600: kick 95% v 3.34 real_like 39.7% lowmu 65% push 43.6% | dxl1 fall 83% v 3.56 dxl0.6 fall 100% | hold knee -0.76 Nm sat -89% tau2 -0.0 | roll 148 supsat 18% | rp10 fall 75%
+[11-30 18:26:50]   R2D 34700: kick 88% v 3.48 real_like 27.7% lowmu 55% push 30.1% | dxl1 fall 100% v 3.17 dxl0.6 fall 100% | hold knee -1.00 Nm sat -100% tau2 -1.0 | roll 152 supsat 12% | rp10 fall 100%
+[11-30 18:31:54]   R2D 34800: 체크포인트 없음
+[11-30 18:31:54] == R12 run 2026-11-30_18-31-07_r_r12
+[11-30 18:41:20]   R12 34400: kick 99% v 4.17 real_like 35.0% lowmu 63% push 34.9% | dxl1 fall 0% v 2.89 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 7.0 | roll 10 supsat 19% | rp10 fall 50%
+[11-30 18:47:47]   R12 34500: kick 91% v 3.56 real_like 22.0% lowmu 36% push 27.6% | dxl1 fall 8% v 2.71 dxl0.6 fall 50% | hold knee 0.88 Nm sat -12% tau2 4.6 | roll 20 supsat 18% | rp10 fall 25%
+[11-30 18:54:11]   R12 34600: kick 92% v 3.81 real_like 31.0% lowmu 50% push 36.0% | dxl1 fall 0% v 3.19 dxl0.6 fall 8% | hold knee 1.55 Nm sat 19% tau2 6.3 | roll 9 supsat 14% | rp10 fall 42%
+[11-30 19:01:39]   R12 34700: kick 74% v 3.21 real_like 13.0% lowmu 23% push 16.0% | dxl1 fall 0% v 3.18 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.9 | roll 10 supsat 15% | rp10 fall 17%
+[11-30 19:05:42]   R12 34800: 체크포인트 없음
+[11-30 19:05:42] R_SWEEP_DONE

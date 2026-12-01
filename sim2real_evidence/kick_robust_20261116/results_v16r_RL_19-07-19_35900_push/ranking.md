@@ -1,0 +1,6 @@
+# MuJoCo gate ranking
+
+trials per cell: 150. Lower is better. Simulation only.
+
+- ckpt_v16r__RL_19-07-19_model_35900.onnx: worst 56.7 %, mean 54.0 %, real_like -1.0 %, low_mu -1.0 %, kick ≥ 98 %, v 3.78 m/s 
+- baseline: worst 90.0 %, mean 38.1 %, real_like -1.0 %, low_mu -1.0 %, kick ≥ 100 %, v 4.34 m/s 

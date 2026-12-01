@@ -932,3 +932,77 @@ class RobotV16RLEnvCfg(RobotV16QCEnvCfg):
         super().__post_init__()
         _apply_r2(self)
         _apply_r1(self, -0.1)
+
+
+# ============================================================================
+# V1-6S (2026-12-01, 사용자 요청) — 34300 에서 재개. 실물 kick_rl_35500 이 차는 발이 바닥에 걸려 3/3 넘어졌다.
+#   MuJoCo: 모든 모델이 스윙 중 발 높이 0.2~0.8 cm, 킥 중 한 발을 13~19 cm 끈다 (foot_scuff_compare.py).
+#   S1 스윙 발 높이 (2.5 cm 목표) 벌점, S2 닿은 발 끌림 벌점, 발 마찰 1.0 고정 (1.0~1.3·1.0~1.1 무작위는 무너짐),
+#   S3 킥 뒤 기본 자세 구간 양쪽 무릎 부하·좌우 차이 벌점. R1 (기본 자세 전환 + 다리 토크 −0.05, 넘어짐 창 3 s) 포함.
+#   R2 (다리 강성 ×0.5~1.0) 는 넣지 않는다 (실물에서 실패한 35500 에 들어 있었다).
+#   새 벌점은 0 에서 약 200 iteration 동안 목표까지 올린다.
+# ============================================================================
+S_RAMP_STEPS = 4800
+S_FEET_MU = (1.0, 1.0)   # 1.0~1.3 은 90 iteration 만에 붕괴, 1.0~1.1 도 서서히 나빠졌다 (34570 kick_resolved 0.23, 넘어짐 21 %). 34300 과 같은 1.0 고정 (2026-12-01).
+
+
+def _apply_s(cfg, w_swing=-4.0, w_drag=-2.0, w_knee=-0.1, feet_mu=S_FEET_MU, r1_weight=-0.05):
+    _apply_r1(cfg, r1_weight)
+    p = cfg.events.feet_material.params
+    p["static_friction_range"] = feet_mu
+    p["dynamic_friction_range"] = feet_mu
+    fa, fs = _feet_asset, _feet_sensor
+    cfg.rewards.swing_foot_low = RewTerm(func=kr.swing_foot_low, weight=0.0,
+                                         params={"target_h": 0.025, "v_min": 0.3, "fn_threshold": 1.0,
+                                                 "sensor_cfg": fs(), "asset_cfg": fa()})
+    cfg.rewards.foot_drag = RewTerm(func=kr.foot_drag, weight=0.0,
+                                    params={"v_min": 0.1, "fn_threshold": 5.0, "sensor_cfg": fs(), "asset_cfg": fa()})
+    cfg.rewards.post_cut_knee_balance = RewTerm(
+        func=kr.post_cut_knee_balance, weight=0.0,
+        params={"w_asym": 2.0, "asset_cfg": SceneEntityCfg("robot", joint_names=[".*_knee_pitch_joint"])})
+    cfg.rewards.metric_swing_clear_cm = RewTerm(func=kr.metric_swing_clear_cm, weight=1e-6,   # 0 이면 계산을 건너뛴다
+                                                params={"sensor_cfg": fs(), "asset_cfg": fa()})
+    for name, w in (("swing_foot_low", w_swing), ("foot_drag", w_drag), ("post_cut_knee_balance", w_knee)):
+        setattr(cfg.curriculum, f"{name}_w", CurrTerm(func=kr.ramp_reward_weight,
+                                                     params={"term_name": name, "target": w, "ramp_steps": S_RAMP_STEPS}))
+    _k_reattach_gate(cfg)
+
+
+@configclass
+class RobotV16SEnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_s(self)
+
+
+# ============================================================================
+# V1-6S2 (2026-12-01): V1-6S 는 34300 을 넘지 못했다. 발 높이·끌림 벌점이 너무 약해 (에피소드 −0.0015 / −0.0035)
+#   스윙 발 높이가 그대로 0.2~1 cm 였다. 킥 구간·차는 발에만, 정규화한 높이 벌점 −1.0 (약 20 배), 끌림 −30 으로 준다.
+#   S3 무릎 균형 (−0.1), R1 (−0.05), 마찰 1.0 고정은 S 와 같다. 새 벌점은 약 400 iteration 동안 올린다.
+# ============================================================================
+S2_RAMP_STEPS = 9600
+
+
+def _apply_s2(cfg, w_low=-1.0, w_drag=-30.0, w_knee=-0.1):
+    _apply_s(cfg, w_swing=0.0, w_drag=0.0, w_knee=w_knee)
+    for name in ("swing_foot_low", "foot_drag"):
+        delattr(cfg.rewards, name)
+        delattr(cfg.curriculum, f"{name}_w")
+    fa, fs = _feet_asset, _feet_sensor
+    cfg.rewards.kick_foot_low = RewTerm(func=kr.kick_foot_low, weight=0.0,
+                                        params={"target_h": 0.025, "v_min": 0.3, "fn_threshold": 1.0, "post_s": 0.3,
+                                                "sensor_cfg": fs(), "asset_cfg": fa()})
+    cfg.rewards.kick_foot_drag = RewTerm(func=kr.kick_foot_drag, weight=0.0,
+                                         params={"v_min": 0.1, "fn_threshold": 5.0, "post_s": 0.3,
+                                                 "sensor_cfg": fs(), "asset_cfg": fa()})
+    for name, w in (("kick_foot_low", w_low), ("kick_foot_drag", w_drag)):
+        setattr(cfg.curriculum, f"{name}_w", CurrTerm(func=kr.ramp_reward_weight,
+                                                     params={"term_name": name, "target": w, "ramp_steps": S2_RAMP_STEPS}))
+    _k_reattach_gate(cfg)
+
+
+@configclass
+class RobotV16S2EnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_s2(self)

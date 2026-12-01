@@ -169,5 +169,43 @@
   "roll": 10.58089354410343,
   "rp10_fall": 0.2916666666666667,
   "rp10_v": 2.834890572720378
+ },
+ {
+  "tag": "S_35100",
+  "ckpt": "C:/Users/jes/Desktop/isaac_ws/sim2real_evidence/kick_robust_20261116/ckpt_v16r/S_15-35-58_model_35100.pt",
+  "onnx": "c:\\Users\\jes\\Desktop\\MX3_Match_Sim\\sim2real_evidence\\kick_robust_20261116\\results_v16r_ref_S_35100_gate/onnx\\ckpt_v16r__S_15-35-58_model_35100.onnx",
+  "kick": 99.0,
+  "v": 4.140848559905209,
+  "real_like": 13.666666666666666,
+  "low_mu": 39.666666666666664,
+  "push_mean": 13.73333333333333,
+  "dxl1_fall": 0.0,
+  "dxl1_v": 3.4130398707176206,
+  "dxl6_fall": 0.0,
+  "dxl6_v": 3.5008796060022145,
+  "hold_knee1": 1.6643540383319808,
+  "hold_sat1": 0.24163829142796353,
+  "roll": 9.4705828091404,
+  "rp10_fall": 0.125,
+  "rp10_v": 3.411216242827886
+ },
+ {
+  "tag": "S_36100",
+  "ckpt": "C:/Users/jes/Desktop/isaac_ws/sim2real_evidence/kick_robust_20261116/ckpt_v16r/S_15-35-58_model_36100.pt",
+  "onnx": "c:\\Users\\jes\\Desktop\\MX3_Match_Sim\\sim2real_evidence\\kick_robust_20261116\\results_v16r_ref_S_36100_gate/onnx\\ckpt_v16r__S_15-35-58_model_36100.onnx",
+  "kick": 97.33333333333333,
+  "v": 3.995136320960281,
+  "real_like": 20.333333333333332,
+  "low_mu": 39.0,
+  "push_mean": 22.133333333333333,
+  "dxl1_fall": 0.0,
+  "dxl1_v": 2.8621429062120805,
+  "dxl6_fall": 0.0,
+  "dxl6_v": 2.8336060642731002,
+  "hold_knee1": 1.6709613397004215,
+  "hold_sat1": 0.24276965535004932,
+  "roll": 9.750376077743365,
+  "rp10_fall": 0.20833333333333334,
+  "rp10_v": 2.756959274883608
  }
 ]

@@ -1,0 +1,35 @@
+C:\Users\jes\Desktop\isaac_ws\sim2real_evidence\.mujoco_env\Scripts\python.exe C:\Users\jes\Desktop\MX3_Match_Sim\sim2real_evidence\kick_robust_20261116\mujoco_kick_stress.py --suite push --trials 150 --workers 11 --out C:\Users\jes\Desktop\MX3_Match_Sim\sim2real_evidence\kick_robust_20261116\results_v16qc_mu1p1_short_10-25-21_34700_push\stress --policy C:\Users\jes\Desktop\MX3_Match_Sim\XM_Kick_Policy\policy\policy.onnx --policy C:\Users\jes\Desktop\MX3_Match_Sim\sim2real_evidence\kick_robust_20261116\results_v16qc_mu1p1_short_10-25-21_34700_push\onnx\ckpt_v16qc__mu1p1_short_10-25-21_model_34700.onnx
+[stress] 2 policy x 5 cond x 150 = 1500 trials, 11 workers
+  100/1500  4s
+  200/1500  6s
+  300/1500  8s
+  400/1500  10s
+  500/1500  12s
+  600/1500  13s
+  700/1500  15s
+  800/1500  17s
+  900/1500  20s
+  1000/1500  21s
+  1100/1500  23s
+  1200/1500  25s
+  1300/1500  27s
+  1400/1500  29s
+  1500/1500  31s
+policy                cond                     n   fall%   ¡¾95  kick%     v  spin90  slip90
+ckpt_v16qc__mu1p1_sho push_4N                150     8.7   4.5  100.0  3.83     8.0     3.4
+ckpt_v16qc__mu1p1_sho push_6N                150     8.7   4.5  100.0  3.84     8.3     3.3
+ckpt_v16qc__mu1p1_sho push_8N                150     9.3   4.7  100.0  3.84     7.9     3.3
+ckpt_v16qc__mu1p1_sho push_10N               150    16.7   6.0  100.0  3.83     7.9     3.5
+ckpt_v16qc__mu1p1_sho push_12N               150    36.0   7.7  100.0  3.82     8.9     3.8
+policy.onnx           push_4N                150     4.0   3.1  100.0  4.34     8.9     4.0
+policy.onnx           push_6N                150     5.3   3.6  100.0  4.34    10.3     5.0
+policy.onnx           push_8N                150    33.3   7.5  100.0  4.33    10.7     4.3
+policy.onnx           push_10N               150    58.0   7.9  100.0  4.33    10.9     4.4
+policy.onnx           push_12N               150    90.0   4.8  100.0  4.30    10.7     3.9
+[stress] done 31s -> C:\Users\jes\Desktop\MX3_Match_Sim\sim2real_evidence\kick_robust_20261116\results_v16qc_mu1p1_short_10-25-21_34700_push\stress
+# MuJoCo gate ranking
+
+trials per cell: 150. Lower is better. Simulation only.
+
+- ckpt_v16qc__mu1p1_short_10-25-21_model_34700.onnx: worst 36.0 %, mean 15.9 %, real_like -1.0 %, low_mu -1.0 %, kick â‰¥ 100 %, v 3.83 m/s 
+- baseline: worst 90.0 %, mean 38.1 %, real_like -1.0 %, low_mu -1.0 %, kick â‰¥ 100 %, v 4.34 m/s 

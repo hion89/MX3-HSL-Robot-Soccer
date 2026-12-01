@@ -1,0 +1,12 @@
+[11-30 19:09:33] == RL 장기학습 run 2026-11-30_19-07-19_r_rl
+[11-30 19:21:02]   RL 34500: kick 96% v 3.77 real_like 45.3% lowmu 74% push 41.6% | dxl1 fall 0% v 3.33 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.5 | roll 12 supsat 22% | rp10 fall 33%
+[11-30 19:31:28]   RL 34700: kick 86% v 3.73 real_like 34.3% lowmu 49% push 46.1% | dxl1 fall 0% v 3.94 dxl0.6 fall 0% | hold knee 1.65 Nm sat 24% tau2 6.4 | roll 9 supsat 17% | rp10 fall 17%
+[11-30 19:42:52]   RL 34900: kick 96% v 3.74 real_like 39.3% lowmu 59% push 38.5% | dxl1 fall 100% v 3.65 dxl0.6 fall 0% | hold knee 0.33 Nm sat -38% tau2 2.4 | roll 162 supsat 16% | rp10 fall 83%
+[11-30 19:53:19]   RL 35100: kick 96% v 3.93 real_like 32.3% lowmu 54% push 43.5% | dxl1 fall 0% v 2.81 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 6.3 | roll 10 supsat 14% | rp10 fall 0%
+[11-30 20:03:45]   RL 35300: kick 96% v 3.78 real_like 37.0% lowmu 58% push 45.9% | dxl1 fall 0% v 3.35 dxl0.6 fall 50% | hold knee 0.99 Nm sat -7% tau2 4.4 | roll 9 supsat 17% | rp10 fall 33%
+[11-30 20:15:13]   RL 35500: kick 98% v 3.82 real_like 25.0% lowmu 52% push 29.6% | dxl1 fall 0% v 3.41 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.0 | roll 10 supsat 13% | rp10 fall 17%
+[11-30 20:25:40]   RL 35700: kick 94% v 4.20 real_like 19.3% lowmu 42% push 43.5% | dxl1 fall 0% v 2.85 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.3 | roll 14 supsat 22% | rp10 fall 42%
+[11-30 20:36:03]   RL 35900: kick 96% v 4.16 real_like 59.3% lowmu 72% push 54.0% | dxl1 fall 0% v 2.84 dxl0.6 fall 83% | hold knee 0.56 Nm sat -28% tau2 3.1 | roll 13 supsat 10% | rp10 fall 50%
+[11-30 20:46:28]   RL 36100: kick 97% v 4.01 real_like 44.0% lowmu 59% push 47.6% | dxl1 fall 0% v 2.85 dxl0.6 fall 67% | hold knee 0.78 Nm sat -17% tau2 4.4 | roll 12 supsat 14% | rp10 fall 17%
+[11-30 20:55:33]   RL 36300: 체크포인트 없음
+[11-30 20:55:33] RL_LONG_DONE

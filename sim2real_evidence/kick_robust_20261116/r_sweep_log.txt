@@ -55,3 +55,32 @@
 [11-30 21:02:28]   REF RL_35700: kick 94% v 4.20 real_like 19.3% lowmu 42% push 43.5% | dxl1 fall 0% v 2.91 dxl0.6 fall 0% v 2.71 | hold knee 1.67 Nm sat 24% | roll 14 | rp10 fall 33% v 2.79
 [11-30 21:04:39]   REF RL_final: kick 94% v 4.13 real_like 40.3% lowmu 60% push 40.5% | dxl1 fall 0% v 3.06 dxl0.6 fall 0% v 3.24 | hold knee 1.66 Nm sat 24% | roll 11 | rp10 fall 29% v 2.83
 [11-30 21:04:39] R_REF_DONE
+[12-01 15:19:04] == S 장기학습 run 2026-12-01_15-17-55_r_s
+[12-01 15:31:27]   S 34500: kick 44% v 3.58 real_like 65.3% lowmu 75% push 70.3% | dxl1 fall 0% v 3.46 dxl0.6 fall 0% | hold knee 1.65 Nm sat 24% tau2 6.9 | roll 11 supsat 19% | rp10 fall 50%
+[12-01 15:31:30]   S 34500: 끌림 R 10.1 L 10.5 cm, 스윙 최저 R +0.3 L +1.3 cm
+[12-01 15:36:42] == S 장기학습 run 2026-12-01_15-35-58_r_s
+[12-01 15:50:16]   S 34500: kick 94% v 4.04 real_like 19.7% lowmu 38% push 21.3% | dxl1 fall 33% v 2.90 dxl0.6 fall 8% | hold knee 1.10 Nm sat -2% tau2 5.3 | roll 45 supsat 20% | rp10 fall 75%
+[12-01 15:50:18]   S 34500: 끌림 R 14.5 L 9.3 cm, 스윙 최저 R +0.2 L +1.0 cm
+[12-01 16:00:50]   S 34700: kick 98% v 4.17 real_like 25.3% lowmu 48% push 26.7% | dxl1 fall 17% v 3.10 dxl0.6 fall 0% | hold knee 1.44 Nm sat 14% tau2 5.9 | roll 34 supsat 21% | rp10 fall 58%
+[12-01 16:00:53]   S 34700: 끌림 R 12.0 L 11.9 cm, 스윙 최저 R +0.1 L +1.0 cm
+[12-01 16:11:24]   S 34900: kick 97% v 4.12 real_like 27.3% lowmu 55% push 24.4% | dxl1 fall 0% v 2.74 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 6.1 | roll 10 supsat 11% | rp10 fall 25%
+[12-01 16:11:27]   S 34900: 끌림 R 9.7 L 16.2 cm, 스윙 최저 R +0.5 L +0.3 cm
+[12-01 16:21:58]   S 35100: kick 99% v 4.14 real_like 13.7% lowmu 40% push 13.7% | dxl1 fall 0% v 3.41 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.6 | roll 9 supsat 6% | rp10 fall 25%
+[12-01 16:22:01]   S 35100: 끌림 R 9.6 L 12.4 cm, 스윙 최저 R +0.2 L +0.7 cm
+[12-01 16:32:31]   S 35300: kick 98% v 4.23 real_like 20.0% lowmu 50% push 19.5% | dxl1 fall 0% v 3.45 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.5 | roll 12 supsat 20% | rp10 fall 42%
+[12-01 16:32:34]   S 35300: 끌림 R 12.1 L 8.0 cm, 스윙 최저 R +0.3 L +1.1 cm
+[12-01 16:43:01]   S 35500: kick 94% v 4.30 real_like 33.3% lowmu 50% push 35.5% | dxl1 fall 0% v 3.49 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.3 | roll 10 supsat 16% | rp10 fall 33%
+[12-01 16:43:04]   S 35500: 끌림 R 8.2 L 21.3 cm, 스윙 최저 R +0.6 L +0.6 cm
+[12-01 16:53:31]   S 35700: kick 97% v 4.27 real_like 52.7% lowmu 67% push 47.1% | dxl1 fall 0% v 3.10 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 6.7 | roll 12 supsat 17% | rp10 fall 42%
+[12-01 16:53:34]   S 35700: 끌림 R 12.6 L 9.4 cm, 스윙 최저 R +0.2 L +1.1 cm
+[12-01 17:05:05]   S 35900: kick 97% v 3.91 real_like 20.0% lowmu 48% push 18.8% | dxl1 fall 0% v 3.52 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 7.1 | roll 11 supsat 17% | rp10 fall 25%
+[12-01 17:05:07]   S 35900: 끌림 R 7.9 L 19.4 cm, 스윙 최저 R +0.3 L +0.5 cm
+[12-01 17:15:38]   S 36100: kick 97% v 4.00 real_like 20.3% lowmu 39% push 22.1% | dxl1 fall 0% v 2.75 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 6.7 | roll 10 supsat 14% | rp10 fall 17%
+[12-01 17:15:41]   S 36100: 끌림 R 8.2 L 18.8 cm, 스윙 최저 R +0.8 L +0.5 cm
+[12-01 17:23:45]   S 36300: 체크포인트 없음
+[12-01 17:23:45] S_LONG_DONE
+[12-01 17:24:17] V1-6R 재평가 시작 (24 회)
+[12-01 17:26:37]   REF S_35100: kick 99% v 4.14 real_like 13.7% lowmu 40% push 13.7% | dxl1 fall 0% v 3.41 dxl0.6 fall 0% v 3.50 | hold knee 1.66 Nm sat 24% | roll 9 | rp10 fall 12% v 3.41
+[12-01 17:27:03] == S2 장기학습 run 2026-12-01_17-26-11_r_s2
+[12-01 17:28:51]   REF S_36100: kick 97% v 4.00 real_like 20.3% lowmu 39% push 22.1% | dxl1 fall 0% v 2.86 dxl0.6 fall 0% v 2.83 | hold knee 1.67 Nm sat 24% | roll 10 | rp10 fall 21% v 2.76
+[12-01 17:28:51] R_REF_DONE

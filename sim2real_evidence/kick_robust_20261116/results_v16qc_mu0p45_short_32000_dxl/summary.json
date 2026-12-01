@@ -1,0 +1,21 @@
+[
+ {
+  "kick_hip_roll_max": 32.89975571807725,
+  "kick_hip_roll_goal_max": 35.36631997426351,
+  "support_hip_roll_err_max": 25.263417526823016,
+  "support_hip_roll_tau_max": 6.874166666666667,
+  "support_hip_roll_sat95_frac": 0.09750000000000002,
+  "roll_max": 16.58144411323062,
+  "fell": 0.0,
+  "fell_t": -1.0,
+  "fall_side": -1.0,
+  "vball_max": 3.905721476951046,
+  "pushed": 0.0,
+  "fell_t_mean": -1.0,
+  "fall_side_mean": -1.0,
+  "policy": "ckpt_v16qc__mu0p45_short_model_32000.onnx",
+  "cond": "dxl_real_mu0.45",
+  "strength": 1.0,
+  "kick_leg_R": 1.0
+ }
+]

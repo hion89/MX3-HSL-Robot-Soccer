@@ -1,0 +1,41 @@
+[
+ {
+  "policy": "ckpt_v16m__m1_model_31900.onnx",
+  "add_kg": 0.8,
+  "cap": 3.0,
+  "kp": 50.0,
+  "volt": 10.3,
+  "stall_k": 0.7,
+  "fall": 0.0,
+  "fall_t": -1.0,
+  "kick_hip_roll": 40.81245597264694,
+  "sup_sat95": 0.3575238095238094,
+  "vball": 2.36530993046098
+ },
+ {
+  "policy": "ckpt_v16m__m1_model_31900.onnx",
+  "add_kg": 0.8,
+  "cap": 3.5,
+  "kp": 50.0,
+  "volt": 11.1,
+  "stall_k": 0.85,
+  "fall": 0.0,
+  "fall_t": -1.0,
+  "kick_hip_roll": 43.043788053880846,
+  "sup_sat95": 0.37180952380952387,
+  "vball": 2.9365928651556152
+ },
+ {
+  "policy": "ckpt_v16m__m1_model_31900.onnx",
+  "add_kg": 1.6,
+  "cap": 4.0,
+  "kp": 50.0,
+  "volt": 12.0,
+  "stall_k": 1.0,
+  "fall": 0.6,
+  "fall_t": 2.56,
+  "kick_hip_roll": 45.00559910809284,
+  "sup_sat95": 0.3791547453487433,
+  "vball": 3.0101358285863045
+ }
+]

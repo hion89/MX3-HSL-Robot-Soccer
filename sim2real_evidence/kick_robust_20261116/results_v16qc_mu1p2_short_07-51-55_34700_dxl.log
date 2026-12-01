@@ -1,0 +1,2 @@
+ckpt_v16qc__mu1p2_short_07-51-55_model_34700.onnx dxl_real_mu1.2           s1.0: fall 100% (t 0.80 s, side 0.27) | kick-leg hip roll 50 deg (goal 124) | support hip roll err 153 deg, tau 6.6 Nm, sat>=95% 10% | roll max 179 | R-kick 0% | vball 1.74
+ckpt_v16qc__mu1p2_short_07-51-55_model_34700.onnx dxl_real_mu0.45          s1.0: fall 100% (t 0.78 s, side 0.12) | kick-leg hip roll 41 deg (goal 68) | support hip roll err 63 deg, tau 5.3 Nm, sat>=95% 11% | roll max 90 | R-kick 8% | vball 0.75

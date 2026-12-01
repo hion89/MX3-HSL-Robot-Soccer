@@ -1,0 +1,18 @@
+[
+ {
+  "kick_hip_roll_max": 39.72775342244032,
+  "kick_hip_roll_goal_max": 45.614593505859375,
+  "support_hip_roll_err_max": 23.89706643744024,
+  "support_hip_roll_tau_max": 6.874166666666667,
+  "support_hip_roll_sat95_frac": 0.14833333333333334,
+  "roll_max": 11.266343996240417,
+  "fell": 0.0,
+  "fell_t": -1.0,
+  "vball_max": 2.77948368504581,
+  "pushed": 0.0,
+  "policy": "ckpt_v16q__q20_model_final.onnx",
+  "cond": "dxl_real",
+  "strength": 1.0,
+  "kick_leg_R": 1.0
+ }
+]

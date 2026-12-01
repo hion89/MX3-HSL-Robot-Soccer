@@ -1,0 +1,2 @@
+ckpt_v16r__R2D_17-57-34_model_34700.onnx dxl_real_mu1             s1.0: fall 100% (t 2.20 s, side 0.72) | kick-leg hip roll 28 deg (goal 30) | support hip roll err 24 deg, tau 6.9 Nm, sat>=95% 12% | roll max 152 | R-kick 75% | vball 3.17 | hold knee -1.00 Nm (sat -100%) leg tau2 -1.0
+ckpt_v16r__R2D_17-57-34_model_34700.onnx dxl_real_mu0.6           s1.0: fall 100% (t 1.73 s, side 0.62) | kick-leg hip roll 37 deg (goal 55) | support hip roll err 24 deg, tau 6.9 Nm, sat>=95% 15% | roll max 173 | R-kick 100% | vball 2.75 | hold knee -1.00 Nm (sat -100%) leg tau2 -1.0

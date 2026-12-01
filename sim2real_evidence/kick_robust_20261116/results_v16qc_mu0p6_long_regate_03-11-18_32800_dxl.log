@@ -1,0 +1,2 @@
+ckpt_v16qc__mu0p6_long_regate_03-11-18_model_32800.onnx dxl_real_mu0.6           s1.0: fall 0% (t -1.00 s, side -1.00) | kick-leg hip roll 44 deg (goal 44) | support hip roll err 16 deg, tau 6.8 Nm, sat>=95% 3% | roll max 8 | R-kick 0% | vball 2.83
+ckpt_v16qc__mu0p6_long_regate_03-11-18_model_32800.onnx dxl_real_mu0.45          s1.0: fall 0% (t -1.00 s, side -1.00) | kick-leg hip roll 44 deg (goal 44) | support hip roll err 16 deg, tau 6.7 Nm, sat>=95% 4% | roll max 8 | R-kick 0% | vball 3.06

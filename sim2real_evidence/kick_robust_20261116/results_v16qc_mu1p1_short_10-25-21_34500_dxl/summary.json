@@ -1,0 +1,40 @@
+[
+ {
+  "kick_hip_roll_max": 37.626310707175996,
+  "kick_hip_roll_goal_max": 40.15818055470785,
+  "support_hip_roll_err_max": 28.292722428494443,
+  "support_hip_roll_tau_max": 6.874166666666667,
+  "support_hip_roll_sat95_frac": 0.19666666666666668,
+  "roll_max": 8.807664838697274,
+  "fell": 0.0,
+  "fell_t": -1.0,
+  "fall_side": -1.0,
+  "vball_max": 3.676658058928958,
+  "pushed": 0.0,
+  "fell_t_mean": -1.0,
+  "fall_side_mean": -1.0,
+  "policy": "ckpt_v16qc__mu1p1_short_10-25-21_model_34500.onnx",
+  "cond": "dxl_real_mu1.1",
+  "strength": 1.0,
+  "kick_leg_R": 0.0
+ },
+ {
+  "kick_hip_roll_max": 39.73388570600627,
+  "kick_hip_roll_goal_max": 41.355777740478516,
+  "support_hip_roll_err_max": 27.145041680193827,
+  "support_hip_roll_tau_max": 6.874166666666667,
+  "support_hip_roll_sat95_frac": 0.1708333333333333,
+  "roll_max": 78.59835915397188,
+  "fell": 0.4166666666666667,
+  "fell_t": 0.25500000000000006,
+  "fall_side": -0.3560880328634018,
+  "vball_max": 3.6521512057214043,
+  "pushed": 0.0,
+  "fell_t_mean": 2.012,
+  "fall_side_mean": 0.5453887211278358,
+  "policy": "ckpt_v16qc__mu1p1_short_10-25-21_model_34500.onnx",
+  "cond": "dxl_real_mu0.45",
+  "strength": 1.0,
+  "kick_leg_R": 0.0
+ }
+]
