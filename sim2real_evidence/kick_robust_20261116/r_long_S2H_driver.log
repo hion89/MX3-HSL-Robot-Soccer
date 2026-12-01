@@ -1,0 +1,15 @@
+[12-01 18:04:06] == S2H 장기학습 run 2026-12-01_18-03-22_r_s2h
+[12-01 18:17:33]   S2H 35100: kick 88% v 4.09 real_like 51.3% lowmu 61% push 50.5% | dxl1 fall 0% v 4.16 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 8.6 | roll 9 supsat 15% | rp10 fall 17%
+[12-01 18:17:35]   S2H 35100: 끌림 R 5.7 L 11.1 cm, 스윙 최저 R +1.8 L +0.5 cm
+[12-01 18:28:03]   S2H 35300: kick 83% v 3.94 real_like 36.3% lowmu 52% push 37.3% | dxl1 fall 0% v 3.27 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 7.2 | roll 14 supsat 19% | rp10 fall 58%
+[12-01 18:28:06]   S2H 35300: 끌림 R 10.8 L 9.0 cm, 스윙 최저 R +0.2 L +1.1 cm
+[12-01 18:38:39]   S2H 35500: kick 0% v 2.08 real_like 0.7% lowmu 2% push 0.7% | dxl1 fall 0% v 0.00 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.0 | roll 1 supsat 0% | rp10 fall 33%
+[12-01 18:38:42]   S2H 35500: 끌림 R 1.8 L 1.6 cm, 스윙 최저 R +nan L +nan cm
+Traceback (most recent call last):
+  File "c:\Users\jes\Desktop\MX3_Match_Sim\sim2real_evidence\kick_robust_20261116\r_long.py", line 66, in <module>
+    main()
+  File "c:\Users\jes\Desktop\MX3_Match_Sim\sim2real_evidence\kick_robust_20261116\r_long.py", line 59, in main
+    rs.log(f"  {CAND}: 킥 성공 85% 미만 두 번 연속 \u2014 학습 중단")
+  File "c:\Users\jes\Desktop\MX3_Match_Sim\sim2real_evidence\kick_robust_20261116\r_sweep.py", line 27, in log
+    print(line, flush=True)
+UnicodeEncodeError: 'cp949' codec can't encode character '\u2014' in position 43: illegal multibyte sequence

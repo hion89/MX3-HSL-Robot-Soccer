@@ -95,7 +95,7 @@ def main():
                 break
             time.sleep(60)
         if not run:
-            log(f"{c}: 학습 실패 — 건너뜀"); continue
+            log(f"{c}: 학습 실패 - 건너뜀"); continue
         log(f"== {c} run {run}")
         for n in CKPTS:
             if (c, n) in done:

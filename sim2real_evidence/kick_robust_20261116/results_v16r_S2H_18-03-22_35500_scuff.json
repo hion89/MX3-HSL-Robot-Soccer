@@ -1,0 +1,17 @@
+[
+ {
+  "policy": "onnx\\ckpt_v16r__S2H_18-03-22_model_35500.onnx",
+  "drag_cm": [
+   1.8414190762626037,
+   1.5551078480229708
+  ],
+  "fast_drag_s": [
+   0.0,
+   0.0
+  ],
+  "min_swing_clear_cm": [
+   NaN,
+   NaN
+  ]
+ }
+]

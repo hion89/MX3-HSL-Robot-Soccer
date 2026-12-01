@@ -84,3 +84,17 @@
 [12-01 17:27:03] == S2 장기학습 run 2026-12-01_17-26-11_r_s2
 [12-01 17:28:51]   REF S_36100: kick 97% v 4.00 real_like 20.3% lowmu 39% push 22.1% | dxl1 fall 0% v 2.86 dxl0.6 fall 0% v 2.83 | hold knee 1.67 Nm sat 24% | roll 10 | rp10 fall 21% v 2.76
 [12-01 17:28:51] R_REF_DONE
+[12-01 17:40:35]   S2 34500: kick 91% v 4.09 real_like 28.0% lowmu 45% push 31.3% | dxl1 fall 0% v 3.10 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.6 | roll 12 supsat 17% | rp10 fall 42%
+[12-01 17:40:38]   S2 34500: 끌림 R 10.0 L 8.4 cm, 스윙 최저 R +0.2 L +0.9 cm
+[12-01 17:51:08]   S2 34700: kick 90% v 3.96 real_like 22.7% lowmu 40% push 26.1% | dxl1 fall 0% v 4.06 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 7.5 | roll 7 supsat 9% | rp10 fall 17%
+[12-01 17:51:11]   S2 34700: 끌림 R 6.4 L 13.3 cm, 스윙 최저 R +1.5 L +0.2 cm
+[12-01 18:01:47]   S2 34900: kick 83% v 3.77 real_like 16.7% lowmu 28% push 16.0% | dxl1 fall 0% v 3.78 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 8.8 | roll 9 supsat 11% | rp10 fall 8%
+[12-01 18:01:50]   S2 34900: 끌림 R 5.6 L 11.7 cm, 스윙 최저 R +1.5 L +0.6 cm
+[12-01 18:04:06] == S2H 장기학습 run 2026-12-01_18-03-22_r_s2h
+[12-01 18:17:33]   S2H 35100: kick 88% v 4.09 real_like 51.3% lowmu 61% push 50.5% | dxl1 fall 0% v 4.16 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 8.6 | roll 9 supsat 15% | rp10 fall 17%
+[12-01 18:17:35]   S2H 35100: 끌림 R 5.7 L 11.1 cm, 스윙 최저 R +1.8 L +0.5 cm
+[12-01 18:28:03]   S2H 35300: kick 83% v 3.94 real_like 36.3% lowmu 52% push 37.3% | dxl1 fall 0% v 3.27 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 7.2 | roll 14 supsat 19% | rp10 fall 58%
+[12-01 18:28:06]   S2H 35300: 끌림 R 10.8 L 9.0 cm, 스윙 최저 R +0.2 L +1.1 cm
+[12-01 18:38:39]   S2H 35500: kick 0% v 2.08 real_like 0.7% lowmu 2% push 0.7% | dxl1 fall 0% v 0.00 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.0 | roll 1 supsat 0% | rp10 fall 33%
+[12-01 18:38:42]   S2H 35500: 끌림 R 1.8 L 1.6 cm, 스윙 최저 R +nan L +nan cm
+[12-01 18:41:49] == S3 장기학습 run 2026-12-01_18-41-04_r_s3

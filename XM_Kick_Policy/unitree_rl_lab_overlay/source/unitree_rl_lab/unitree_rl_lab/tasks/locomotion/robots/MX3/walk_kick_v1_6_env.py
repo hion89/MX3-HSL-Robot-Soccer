@@ -983,7 +983,7 @@ class RobotV16SEnvCfg(RobotV16QCEnvCfg):
 S2_RAMP_STEPS = 9600
 
 
-def _apply_s2(cfg, w_low=-1.0, w_drag=-30.0, w_knee=-0.1):
+def _apply_s2(cfg, w_low=-1.0, w_drag=-30.0, w_knee=-0.1, ramp_steps=S2_RAMP_STEPS):
     _apply_s(cfg, w_swing=0.0, w_drag=0.0, w_knee=w_knee)
     for name in ("swing_foot_low", "foot_drag"):
         delattr(cfg.rewards, name)
@@ -997,7 +997,7 @@ def _apply_s2(cfg, w_low=-1.0, w_drag=-30.0, w_knee=-0.1):
                                                  "sensor_cfg": fs(), "asset_cfg": fa()})
     for name, w in (("kick_foot_low", w_low), ("kick_foot_drag", w_drag)):
         setattr(cfg.curriculum, f"{name}_w", CurrTerm(func=kr.ramp_reward_weight,
-                                                     params={"term_name": name, "target": w, "ramp_steps": S2_RAMP_STEPS}))
+                                                     params={"term_name": name, "target": w, "ramp_steps": ramp_steps}))
     _k_reattach_gate(cfg)
 
 
@@ -1006,3 +1006,37 @@ class RobotV16S2EnvCfg(RobotV16QCEnvCfg):
     def __post_init__(self):
         super().__post_init__()
         _apply_s2(self)
+
+
+# V1-6S2H (2026-12-01): S2 는 34700~34900 에서 발 높이·끌림·외력 견딤이 좋아졌지만 (34900: 오른발 끌림 5.6 cm, 스윙 최저 1.5 cm,
+#   외력 10 N 넘어짐 8 %) 킥 성공이 91 → 83 % 로 떨어졌다 (학습 kick_resolved 0.59 → 0.41). S2 model_34900 에서 벌점 절반
+#   (높이 −0.5, 끌림 −15) 으로 이어 학습한다. 재개하면 램프가 0 부터 다시 시작하므로 약 100 iteration 으로 짧게 올린다.
+@configclass
+class RobotV16S2HEnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_s2(self, w_low=-0.5, w_drag=-15.0, ramp_steps=2400)
+
+
+# V1-6S3 (2026-12-01): S2 (벌점 ×20) 는 킥 성공이 떨어졌고, S2H (S2 34900 에서 벌점 절반) 는 35500 에서 킥 0 % 로 무너졌다.
+#   벌점 대신 공 쪽으로 휘두르는 발이 2.5 cm 까지 떠 있으면 보너스 (+3.0) 를 준다. 34300 에서 시작, 끌림 벌점 없음.
+#   S3 무릎 균형 (−0.1), R1 (−0.05), 마찰 1.0 고정은 S 와 같다. 보너스는 약 200 iteration 동안 올린다.
+def _apply_s3(cfg, w_bonus=3.0, w_knee=-0.1, ramp_steps=4800):
+    _apply_s(cfg, w_swing=0.0, w_drag=0.0, w_knee=w_knee)
+    for name in ("swing_foot_low", "foot_drag"):
+        delattr(cfg.rewards, name)
+        delattr(cfg.curriculum, f"{name}_w")
+    cfg.rewards.kick_swing_clear_bonus = RewTerm(
+        func=kr.kick_swing_clear_bonus, weight=0.0,
+        params={"target_h": 0.025, "v_min": 0.3, "fn_threshold": 1.0, "near": 0.35, "post_s": 0.3,
+                "sensor_cfg": _feet_sensor(), "asset_cfg": _feet_asset(), "ball_cfg": SceneEntityCfg("ball")})
+    cfg.curriculum.kick_swing_clear_bonus_w = CurrTerm(
+        func=kr.ramp_reward_weight, params={"term_name": "kick_swing_clear_bonus", "target": w_bonus, "ramp_steps": ramp_steps})
+    _k_reattach_gate(cfg)
+
+
+@configclass
+class RobotV16S3EnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_s3(self)

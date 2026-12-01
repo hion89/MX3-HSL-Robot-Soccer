@@ -1024,3 +1024,25 @@ def kick_foot_drag(env, v_min: float = 0.1, fn_threshold: float = 5.0, post_s: f
     z, v, fn = _feet_state(env, sensor_cfg, asset_cfg)
     m = _moving_foot(v) * (fn > fn_threshold).float()
     return (torch.square(torch.relu(v - v_min)) * m).sum(dim=1) * _kick_window(env, post_s).float()
+
+
+# ============================================================================
+# V1-6S3 (2026-12-01): S2·S2H 처럼 차는 발에 벌점을 주면 정책이 킥을 피한다 (S2H 35500 에서 킥 0 %).
+# 대신 공 쪽으로 휘두르는 발이 떠 있을 때 보너스를 준다. 차지 않으면 보너스도 없다.
+# ============================================================================
+def kick_swing_clear_bonus(env, target_h: float = 0.025, v_min: float = 0.3, fn_threshold: float = 1.0,
+                           near: float = 0.35, post_s: float = 0.3,
+                           sensor_cfg: SceneEntityCfg = SceneEntityCfg("contact_forces"),
+                           asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+                           ball_cfg: SceneEntityCfg = SceneEntityCfg("ball")) -> torch.Tensor:
+    """S3: 킥 구간에서 공까지 near 안의 발이 떠서 공 쪽으로 v_min 보다 빠르게 움직이면 min(높이 / target_h, 1) [0~1]."""
+    z, v, fn = _feet_state(env, sensor_cfg, asset_cfg)
+    robot = env.scene[asset_cfg.name]
+    p = robot.data.body_pos_w[:, asset_cfg.body_ids, :2]
+    vel = robot.data.body_lin_vel_w[:, asset_cfg.body_ids, :2]
+    to_ball = env.scene[ball_cfg.name].data.root_pos_w[:, None, :2] - p
+    d = torch.linalg.norm(to_ball, dim=-1)
+    v_to = (vel * to_ball).sum(dim=-1) / d.clamp(min=1e-3)
+    clear = z - z.min(dim=1, keepdim=True).values
+    m = ((fn < fn_threshold) & (v_to > v_min) & (d < near)).float()
+    return (torch.clamp(clear / target_h, 0.0, 1.0) * m).sum(dim=1) * _kick_window(env, post_s).float()

@@ -1,6 +1,6 @@
 """V1-6RL / V1-6S 장기학습 평가 (PC, 2026-11-30, S 추가 2026-12-01).
 
-python r_long.py [RL|S]
+python r_long.py [RL|S|S2|S2H] [START] [END]
 서버 ~/kick16_runs/{rl,s}_long.sh 가 34300 → 36300 (2000 iteration) 학습한다.
 200 iteration 마다 r_sweep.gate 와 같은 평가 (gate 300, push 150, 실물 조건 마찰 1.0·0.6 12 회, 외력 10 N 12 회).
 S 는 발 끌림 (foot_scuff_compare.py, 마찰 1.0, 12 회) 도 잰다.
@@ -13,7 +13,8 @@ import r_sweep as rs
 
 CAND = sys.argv[1] if len(sys.argv) > 1 else "RL"
 START = int(sys.argv[2]) if len(sys.argv) > 2 else 34500
-CKPTS = list(range(START, 36301, 200))
+END = int(sys.argv[3]) if len(sys.argv) > 3 else 36300
+CKPTS = list(range(START, END + 1, 200))
 RES = os.path.join(rs.HERE, "r_long_results.json" if CAND == "RL" else f"r_long_{CAND}_results.json")
 
 
@@ -55,7 +56,7 @@ def main():
         json.dump(res, open(RES, "w"), indent=1)
         bad = bad + 1 if r["kick"] < 85 else 0
         if bad >= 2:
-            rs.log(f"  {CAND}: 킥 성공 85% 미만 두 번 연속 — 학습 중단")
+            rs.log(f"  {CAND}: 킥 성공 85% 미만 두 번 연속 - 학습 중단")
             rs.ssh(f"pkill -INT -f 'scripts/rsl_rl/[t]rain.py --task Unitree-MX3-WalkKick-V1-6{CAND} '")
             break
     rs.log(f"{CAND}_LONG_DONE")
