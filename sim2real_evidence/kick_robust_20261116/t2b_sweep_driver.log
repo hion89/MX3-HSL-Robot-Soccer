@@ -1,0 +1,9 @@
+[12-02 16:43:51] V1-6T 탐색 평가 시작 (S3 34700 에서)
+[12-02 16:43:51] == TKB2 run 2026-12-02_16-43-09_r2_tkb2
+[12-02 16:57:23]   TKB2 34900: kick 45% v 2.84 real_like 4.3% lowmu 6% push 5.9% | dxl1 fall 0% v 2.64 dxl0.6 fall 0% | hold knee 1.62 Nm sat 23% tau2 7.8 | roll 12 supsat 9% | rp10 fall 42%
+[12-02 16:57:26]   TKB2 34900: 끌림 R 6.8 L 12.3 cm, 스윙 최저 R +0.9 L +0.6 cm
+[12-02 17:07:55]   TKB2 35100: kick 77% v 3.23 real_like 7.3% lowmu 9% push 10.3% | dxl1 fall 0% v 2.79 dxl0.6 fall 0% | hold knee 1.69 Nm sat 24% tau2 6.3 | roll 12 supsat 12% | rp10 fall 42%
+[12-02 17:07:58]   TKB2 35100: 끌림 R 6.9 L 16.5 cm, 스윙 최저 R +0.6 L +0.9 cm
+[12-02 17:11:59] == TKB run 2026-12-02_17-10-39_r2_tkb
+[12-02 17:24:33]   TKB 34900: kick 2% v 3.07 real_like 6.3% lowmu 8% push 8.0% | dxl1 fall 0% v 0.00 dxl0.6 fall 0% | hold knee 1.69 Nm sat 24% tau2 7.3 | roll 2 supsat 3% | rp10 fall 33%
+[12-02 17:24:36]   TKB 34900: 끌림 R 2.5 L 3.4 cm, 스윙 최저 R +nan L +nan cm

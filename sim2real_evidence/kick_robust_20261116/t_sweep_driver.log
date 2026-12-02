@@ -1,0 +1,6 @@
+[12-02 16:01:55] V1-6T 탐색 평가 시작 (S3 34700 에서)
+[12-02 16:01:55] == T0 run 2026-12-02_16-01-01_r_t0
+[12-02 16:15:29]   T0 34900: kick 74% v 3.35 real_like 3.3% lowmu 1% push 3.9% | dxl1 fall 0% v 1.99 dxl0.6 fall 0% | hold knee 1.69 Nm sat 24% tau2 6.6 | roll 11 supsat 9% | rp10 fall 25%
+[12-02 16:15:32]   T0 34900: 끌림 R 7.3 L 13.8 cm, 스윙 최저 R +0.9 L +0.6 cm
+[12-02 16:25:47]   T0 35100: kick 22% v 2.23 real_like 42.0% lowmu 31% push 42.1% | dxl1 fall 100% v 0.00 dxl0.6 fall 0% | hold knee 0.31 Nm sat -38% tau2 3.8 | roll 7 supsat 6% | rp10 fall 100%
+[12-02 16:25:48]   T0 35100: 끌림 R 3.5 L 6.7 cm, 스윙 최저 R +1.1 L +3.0 cm

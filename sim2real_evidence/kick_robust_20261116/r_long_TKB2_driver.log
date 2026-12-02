@@ -1,0 +1,5 @@
+[12-02 17:26:26] == TKB2 장기학습 run 2026-12-02_17-25-38_r2_tkb2_long
+[12-02 17:39:58]   TKB2 35300: kick 60% v 3.00 real_like 11.0% lowmu 7% push 10.1% | dxl1 fall 0% v 2.04 dxl0.6 fall 0% | hold knee 1.68 Nm sat 24% tau2 6.2 | roll 11 supsat 4% | rp10 fall 33%
+[12-02 17:40:01]   TKB2 35300: 끌림 R 7.0 L 16.3 cm, 스윙 최저 R +1.1 L +0.9 cm
+[12-02 17:50:31]   TKB2 35500: kick 52% v 2.97 real_like 12.3% lowmu 10% push 17.5% | dxl1 fall 0% v 2.64 dxl0.6 fall 0% | hold knee 1.60 Nm sat 23% tau2 8.3 | roll 11 supsat 4% | rp10 fall 42%
+[12-02 17:50:34]   TKB2 35500: 끌림 R 7.8 L 15.1 cm, 스윙 최저 R +1.2 L +0.9 cm

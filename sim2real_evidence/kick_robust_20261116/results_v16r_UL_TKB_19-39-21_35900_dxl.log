@@ -1,0 +1,2 @@
+ckpt_v16r__UL_TKB_19-39-21_model_35900.onnx dxl_real_mu1             s1.0: fall 67% (t 2.30 s, side 0.45) | kick-leg hip roll 31 deg (goal 35) | support hip roll err 25 deg, tau 6.9 Nm, sat>=95% 12% | roll max 119 | R-kick 67% | vball 3.31 | hold knee -0.11 Nm (sat -59%) leg tau2 1.4
+ckpt_v16r__UL_TKB_19-39-21_model_35900.onnx dxl_real_mu0.6           s1.0: fall 8% (t 2.16 s, side 0.53) | kick-leg hip roll 29 deg (goal 33) | support hip roll err 26 deg, tau 6.9 Nm, sat>=95% 14% | roll max 24 | R-kick 83% | vball 3.29 | hold knee 1.43 Nm (sat 14%) leg tau2 5.5

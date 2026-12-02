@@ -302,5 +302,43 @@
   "roll": 7.050612254905649,
   "rp10_fall": 0.16666666666666666,
   "rp10_v": 3.1806981784300947
+ },
+ {
+  "tag": "U_34700",
+  "ckpt": "C:/Users/jes/Desktop/isaac_ws/sim2real_evidence/kick_robust_20261116/ckpt_v16r/UL_TKB_19-39-21_model_34700.pt",
+  "onnx": "C:\\Users\\jes\\Desktop\\MX3_Match_Sim\\sim2real_evidence\\kick_robust_20261116\\results_v16r_ref_U_34700_gate/onnx\\ckpt_v16r__UL_TKB_19-39-21_model_34700.onnx",
+  "kick": 97.0,
+  "v": 3.7355916197762142,
+  "real_like": 11.666666666666666,
+  "low_mu": 28.000000000000004,
+  "push_mean": 11.2,
+  "dxl1_fall": 0.0,
+  "dxl1_v": 3.290680333120569,
+  "dxl6_fall": 0.0,
+  "dxl6_v": 3.688148639207378,
+  "hold_knee1": 1.6655070619287848,
+  "hold_sat1": 0.24176594010518912,
+  "roll": 9.18216782693011,
+  "rp10_fall": 0.16666666666666666,
+  "rp10_v": 3.243702266325812
+ },
+ {
+  "tag": "U_35500",
+  "ckpt": "C:/Users/jes/Desktop/isaac_ws/sim2real_evidence/kick_robust_20261116/ckpt_v16r/UL_TKB_19-39-21_model_35500.pt",
+  "onnx": "C:\\Users\\jes\\Desktop\\MX3_Match_Sim\\sim2real_evidence\\kick_robust_20261116\\results_v16r_ref_U_35500_gate/onnx\\ckpt_v16r__UL_TKB_19-39-21_model_35500.onnx",
+  "kick": 98.0,
+  "v": 3.9958109137576563,
+  "real_like": 11.0,
+  "low_mu": 39.0,
+  "push_mean": 16.933333333333334,
+  "dxl1_fall": 0.0,
+  "dxl1_v": 2.88384449114103,
+  "dxl6_fall": 0.0,
+  "dxl6_v": 3.148845140910325,
+  "hold_knee1": 1.6560307454241272,
+  "hold_sat1": 0.24060724848276663,
+  "roll": 13.586202546293526,
+  "rp10_fall": 0.4166666666666667,
+  "rp10_v": 2.8078333465923553
  }
 ]

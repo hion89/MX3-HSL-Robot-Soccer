@@ -1,0 +1,24 @@
+[
+ {
+  "kick_hip_roll_max": 35.06093065445487,
+  "kick_hip_roll_goal_max": 38.17618719736735,
+  "support_hip_roll_err_max": 22.166374263492006,
+  "support_hip_roll_tau_max": 6.806465947753879,
+  "support_hip_roll_sat95_frac": 0.11083333333333334,
+  "roll_max": 41.744589960440216,
+  "fell": 0.25,
+  "fell_t": -0.08999999999999997,
+  "fall_side": -0.6439351245053796,
+  "vball_max": 2.8239021148995866,
+  "pushed": 1.0,
+  "hold_knee_tau": 1.3418070484822777,
+  "hold_leg_tau2": 8.192778589721952,
+  "hold_knee_sat": 0.05200935227234715,
+  "fell_t_mean": 2.64,
+  "fall_side_mean": 0.4242595019784814,
+  "policy": "ckpt_v16r__UL_TKB_19-39-21_model_35300.onnx",
+  "cond": "dxl_real_mu1_rp10N",
+  "strength": 1.0,
+  "kick_leg_R": 0.3333333333333333
+ }
+]

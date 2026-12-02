@@ -149,3 +149,72 @@
 [12-01 22:06:59]   REF S4_35500: kick 98% v 3.96 real_like 15.7% lowmu 43% push 13.9% | dxl1 fall 0% v 3.63 dxl0.6 fall 0% v 3.08 | hold knee 1.67 Nm sat 24% | roll 12 | rp10 fall 21% v 3.44
 [12-01 22:09:10]   REF S4_36100: kick 98% v 4.40 real_like 12.7% lowmu 31% push 26.3% | dxl1 fall 0% v 3.11 dxl0.6 fall 0% v 3.43 | hold knee 1.67 Nm sat 24% | roll 7 | rp10 fall 17% v 3.18
 [12-01 22:09:10] R_REF_DONE
+[12-02 16:01:55] V1-6T 탐색 평가 시작 (S3 34700 에서)
+[12-02 16:01:55] == T0 run 2026-12-02_16-01-01_r_t0
+[12-02 16:15:29]   T0 34900: kick 74% v 3.35 real_like 3.3% lowmu 1% push 3.9% | dxl1 fall 0% v 1.99 dxl0.6 fall 0% | hold knee 1.69 Nm sat 24% tau2 6.6 | roll 11 supsat 9% | rp10 fall 25%
+[12-02 16:15:32]   T0 34900: 끌림 R 7.3 L 13.8 cm, 스윙 최저 R +0.9 L +0.6 cm
+[12-02 16:25:47]   T0 35100: kick 22% v 2.23 real_like 42.0% lowmu 31% push 42.1% | dxl1 fall 100% v 0.00 dxl0.6 fall 0% | hold knee 0.31 Nm sat -38% tau2 3.8 | roll 7 supsat 6% | rp10 fall 100%
+[12-02 16:25:48]   T0 35100: 끌림 R 3.5 L 6.7 cm, 스윙 최저 R +1.1 L +3.0 cm
+[12-02 16:28:28] V1-6T 탐색 평가 시작 (S3 34700 에서)
+[12-02 16:28:28] == T0 run 2026-12-02_16-27-36_r2_t0
+[12-02 16:41:59]   T0 34900: kick 61% v 2.85 real_like 8.0% lowmu 10% push 9.3% | dxl1 fall 0% v 2.34 dxl0.6 fall 0% | hold knee 1.69 Nm sat 24% tau2 6.6 | roll 12 supsat 8% | rp10 fall 33%
+[12-02 16:42:02]   T0 34900: 끌림 R 9.9 L 15.1 cm, 스윙 최저 R +0.8 L +0.5 cm
+[12-02 16:43:51] V1-6T 탐색 평가 시작 (S3 34700 에서)
+[12-02 16:43:51] == TKB2 run 2026-12-02_16-43-09_r2_tkb2
+[12-02 16:57:23]   TKB2 34900: kick 45% v 2.84 real_like 4.3% lowmu 6% push 5.9% | dxl1 fall 0% v 2.64 dxl0.6 fall 0% | hold knee 1.62 Nm sat 23% tau2 7.8 | roll 12 supsat 9% | rp10 fall 42%
+[12-02 16:57:26]   TKB2 34900: 끌림 R 6.8 L 12.3 cm, 스윙 최저 R +0.9 L +0.6 cm
+[12-02 17:07:55]   TKB2 35100: kick 77% v 3.23 real_like 7.3% lowmu 9% push 10.3% | dxl1 fall 0% v 2.79 dxl0.6 fall 0% | hold knee 1.69 Nm sat 24% tau2 6.3 | roll 12 supsat 12% | rp10 fall 42%
+[12-02 17:07:58]   TKB2 35100: 끌림 R 6.9 L 16.5 cm, 스윙 최저 R +0.6 L +0.9 cm
+[12-02 17:11:59] == TKB run 2026-12-02_17-10-39_r2_tkb
+[12-02 17:24:33]   TKB 34900: kick 2% v 3.07 real_like 6.3% lowmu 8% push 8.0% | dxl1 fall 0% v 0.00 dxl0.6 fall 0% | hold knee 1.69 Nm sat 24% tau2 7.3 | roll 2 supsat 3% | rp10 fall 33%
+[12-02 17:24:36]   TKB 34900: 끌림 R 2.5 L 3.4 cm, 스윙 최저 R +nan L +nan cm
+[12-02 17:26:26] == TKB2 장기학습 run 2026-12-02_17-25-38_r2_tkb2_long
+[12-02 17:39:58]   TKB2 35300: kick 60% v 3.00 real_like 11.0% lowmu 7% push 10.1% | dxl1 fall 0% v 2.04 dxl0.6 fall 0% | hold knee 1.68 Nm sat 24% tau2 6.2 | roll 11 supsat 4% | rp10 fall 33%
+[12-02 17:40:01]   TKB2 35300: 끌림 R 7.0 L 16.3 cm, 스윙 최저 R +1.1 L +0.9 cm
+[12-02 17:50:31]   TKB2 35500: kick 52% v 2.97 real_like 12.3% lowmu 10% push 17.5% | dxl1 fall 0% v 2.64 dxl0.6 fall 0% | hold knee 1.60 Nm sat 23% tau2 8.3 | roll 11 supsat 4% | rp10 fall 42%
+[12-02 17:50:34]   TKB2 35500: 끌림 R 7.8 L 15.1 cm, 스윙 최저 R +1.2 L +0.9 cm
+[12-02 17:52:47] == TKB2I 장기학습 run 2026-12-02_17-52-06_r2_tkb2i_long
+[12-02 18:06:18]   TKB2I 35300: kick 57% v 3.45 real_like 5.7% lowmu 6% push 10.0% | dxl1 fall 0% v 2.70 dxl0.6 fall 0% | hold knee 1.69 Nm sat 24% tau2 7.2 | roll 13 supsat 10% | rp10 fall 33%
+[12-02 18:06:21]   TKB2I 35300: 끌림 R 9.2 L 13.8 cm, 스윙 최저 R +0.4 L +0.7 cm
+[12-02 18:16:40]   TKB2I 35500: kick 20% v 1.82 real_like 33.3% lowmu 30% push 34.3% | dxl1 fall 100% v 1.04 dxl0.6 fall 100% | hold knee 0.15 Nm sat 2% tau2 15.4 | roll 128 supsat 0% | rp10 fall 100%
+[12-02 18:16:42]   TKB2I 35500: 끌림 R 2.7 L 7.8 cm, 스윙 최저 R +0.3 L +2.0 cm
+[12-02 18:16:42]   TKB2I: 킥 성공 60% 미만 두 번 연속 - 학습 중단
+[12-02 18:16:43] TKB2I_LONG_DONE
+[12-02 18:18:23] V1-6T/U 탐색 평가 시작 ['U_TKB2', 'U_TKB', 'U_TKT'] [34500, 34700]
+[12-02 18:18:23] == U_TKB2 run 2026-12-02_18-17-49_u_tkb2
+[12-02 18:31:51]   U_TKB2 34500: kick 96% v 4.00 real_like 40.0% lowmu 70% push 43.7% | dxl1 fall 0% v 4.13 dxl0.6 fall 25% | hold knee 1.33 Nm sat 9% tau2 5.8 | roll 11 supsat 17% | rp10 fall 50%
+[12-02 18:31:54]   U_TKB2 34500: 끌림 R 12.9 L 22.7 cm, 스윙 최저 R +0.5 L +1.0 cm
+[12-02 18:42:23]   U_TKB2 34700: kick 97% v 3.75 real_like 15.3% lowmu 37% push 25.3% | dxl1 fall 0% v 3.43 dxl0.6 fall 0% | hold knee 1.70 Nm sat 25% tau2 7.6 | roll 9 supsat 13% | rp10 fall 25%
+[12-02 18:42:26]   U_TKB2 34700: 끌림 R 8.6 L 18.9 cm, 스윙 최저 R +1.0 L +0.7 cm
+[12-02 18:46:27] == U_TKB run 2026-12-02_18-45-02_u_tkb
+[12-02 18:58:56]   U_TKB 34500: kick 98% v 3.97 real_like 23.0% lowmu 46% push 30.9% | dxl1 fall 50% v 2.79 dxl0.6 fall 0% | hold knee 1.00 Nm sat -7% tau2 5.3 | roll 68 supsat 22% | rp10 fall 75%
+[12-02 18:58:58]   U_TKB 34500: 끌림 R 17.2 L 16.7 cm, 스윙 최저 R +0.2 L +0.7 cm
+[12-02 19:09:30]   U_TKB 34700: kick 97% v 3.74 real_like 11.7% lowmu 28% push 11.2% | dxl1 fall 0% v 3.21 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.6 | roll 9 supsat 16% | rp10 fall 25%
+[12-02 19:09:33]   U_TKB 34700: 끌림 R 7.5 L 18.6 cm, 스윙 최저 R +0.5 L +0.6 cm
+[12-02 19:13:34] == U_TKT run 2026-12-02_19-12-07_u_tkt
+[12-02 19:26:02]   U_TKT 34500: kick 97% v 4.02 real_like 36.0% lowmu 56% push 30.0% | dxl1 fall 0% v 3.47 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.8 | roll 12 supsat 24% | rp10 fall 67%
+[12-02 19:26:05]   U_TKT 34500: 끌림 R 11.6 L 9.0 cm, 스윙 최저 R +0.2 L +0.9 cm
+[12-02 19:36:33]   U_TKT 34700: kick 96% v 3.96 real_like 44.7% lowmu 60% push 44.5% | dxl1 fall 0% v 2.97 dxl0.6 fall 8% | hold knee 1.55 Nm sat 19% tau2 6.5 | roll 9 supsat 17% | rp10 fall 33%
+[12-02 19:36:36]   U_TKT 34700: 끌림 R 7.9 L 15.9 cm, 스윙 최저 R +0.8 L +0.6 cm
+[12-02 19:36:36] T_SWEEP_DONE
+[12-02 19:40:15] == UL_TKB 장기학습 run 2026-12-02_19-39-21_u_tkb_long
+[12-02 19:53:44]   UL_TKB 34500: kick 98% v 3.97 real_like 23.0% lowmu 46% push 30.9% | dxl1 fall 50% v 2.79 dxl0.6 fall 0% | hold knee 1.00 Nm sat -7% tau2 5.3 | roll 68 supsat 22% | rp10 fall 75%
+[12-02 19:53:46]   UL_TKB 34500: 끌림 R 17.2 L 16.7 cm, 스윙 최저 R +0.2 L +0.7 cm
+[12-02 20:04:17]   UL_TKB 34700: kick 97% v 3.74 real_like 11.7% lowmu 28% push 11.2% | dxl1 fall 0% v 3.21 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.6 | roll 9 supsat 16% | rp10 fall 25%
+[12-02 20:04:20]   UL_TKB 34700: 끌림 R 7.5 L 18.6 cm, 스윙 최저 R +0.5 L +0.6 cm
+[12-02 20:14:48]   UL_TKB 34900: kick 97% v 3.95 real_like 27.0% lowmu 50% push 34.0% | dxl1 fall 0% v 2.83 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 7.3 | roll 10 supsat 17% | rp10 fall 17%
+[12-02 20:14:51]   UL_TKB 34900: 끌림 R 7.4 L 14.8 cm, 스윙 최저 R +0.8 L +0.3 cm
+[12-02 20:25:21]   UL_TKB 35100: kick 97% v 3.87 real_like 20.7% lowmu 49% push 34.7% | dxl1 fall 0% v 3.01 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 6.8 | roll 12 supsat 17% | rp10 fall 25%
+[12-02 20:25:24]   UL_TKB 35100: 끌림 R 7.3 L 18.2 cm, 스윙 최저 R +0.4 L +0.4 cm
+[12-02 20:35:53]   UL_TKB 35300: kick 99% v 4.07 real_like 21.3% lowmu 50% push 29.2% | dxl1 fall 0% v 2.92 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 7.0 | roll 13 supsat 13% | rp10 fall 25%
+[12-02 20:35:56]   UL_TKB 35300: 끌림 R 5.4 L 19.5 cm, 스윙 최저 R +0.5 L +0.4 cm
+[12-02 20:46:26]   UL_TKB 35500: kick 98% v 4.00 real_like 11.0% lowmu 39% push 16.9% | dxl1 fall 0% v 2.82 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.9 | roll 14 supsat 25% | rp10 fall 50%
+[12-02 20:46:29]   UL_TKB 35500: 끌림 R 15.4 L 8.2 cm, 스윙 최저 R +0.2 L +1.1 cm
+[12-02 20:57:54]   UL_TKB 35700: kick 95% v 4.55 real_like 53.3% lowmu 64% push 50.5% | dxl1 fall 0% v 3.02 dxl0.6 fall 0% | hold knee 1.67 Nm sat 24% tau2 6.6 | roll 13 supsat 15% | rp10 fall 25%
+[12-02 20:57:57]   UL_TKB 35700: 끌림 R 9.6 L 18.5 cm, 스윙 최저 R +0.3 L +0.2 cm
+[12-02 21:08:21]   UL_TKB 35900: kick 99% v 3.92 real_like 56.3% lowmu 79% push 54.4% | dxl1 fall 67% v 3.31 dxl0.6 fall 8% | hold knee 0.66 Nm sat -22% tau2 3.4 | roll 119 supsat 12% | rp10 fall 58%
+[12-02 21:08:23]   UL_TKB 35900: 끌림 R 10.4 L 17.8 cm, 스윙 최저 R +0.3 L +0.5 cm
+[12-02 21:08:33] V1-6R 재평가 시작 (24 회)
+[12-02 21:10:45]   REF U_34700: kick 97% v 3.74 real_like 11.7% lowmu 28% push 11.2% | dxl1 fall 0% v 3.29 dxl0.6 fall 0% v 3.69 | hold knee 1.67 Nm sat 24% | roll 9 | rp10 fall 17% v 3.24
+[12-02 21:12:59]   REF U_35500: kick 98% v 4.00 real_like 11.0% lowmu 39% push 16.9% | dxl1 fall 0% v 2.88 dxl0.6 fall 0% v 3.15 | hold knee 1.66 Nm sat 24% | roll 14 | rp10 fall 42% v 2.81
+[12-02 21:12:59] R_REF_DONE

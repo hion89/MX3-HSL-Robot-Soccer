@@ -1,0 +1,17 @@
+[12-02 18:18:23] V1-6T/U 탐색 평가 시작 ['U_TKB2', 'U_TKB', 'U_TKT'] [34500, 34700]
+[12-02 18:18:23] == U_TKB2 run 2026-12-02_18-17-49_u_tkb2
+[12-02 18:31:51]   U_TKB2 34500: kick 96% v 4.00 real_like 40.0% lowmu 70% push 43.7% | dxl1 fall 0% v 4.13 dxl0.6 fall 25% | hold knee 1.33 Nm sat 9% tau2 5.8 | roll 11 supsat 17% | rp10 fall 50%
+[12-02 18:31:54]   U_TKB2 34500: 끌림 R 12.9 L 22.7 cm, 스윙 최저 R +0.5 L +1.0 cm
+[12-02 18:42:23]   U_TKB2 34700: kick 97% v 3.75 real_like 15.3% lowmu 37% push 25.3% | dxl1 fall 0% v 3.43 dxl0.6 fall 0% | hold knee 1.70 Nm sat 25% tau2 7.6 | roll 9 supsat 13% | rp10 fall 25%
+[12-02 18:42:26]   U_TKB2 34700: 끌림 R 8.6 L 18.9 cm, 스윙 최저 R +1.0 L +0.7 cm
+[12-02 18:46:27] == U_TKB run 2026-12-02_18-45-02_u_tkb
+[12-02 18:58:56]   U_TKB 34500: kick 98% v 3.97 real_like 23.0% lowmu 46% push 30.9% | dxl1 fall 50% v 2.79 dxl0.6 fall 0% | hold knee 1.00 Nm sat -7% tau2 5.3 | roll 68 supsat 22% | rp10 fall 75%
+[12-02 18:58:58]   U_TKB 34500: 끌림 R 17.2 L 16.7 cm, 스윙 최저 R +0.2 L +0.7 cm
+[12-02 19:09:30]   U_TKB 34700: kick 97% v 3.74 real_like 11.7% lowmu 28% push 11.2% | dxl1 fall 0% v 3.21 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.6 | roll 9 supsat 16% | rp10 fall 25%
+[12-02 19:09:33]   U_TKB 34700: 끌림 R 7.5 L 18.6 cm, 스윙 최저 R +0.5 L +0.6 cm
+[12-02 19:13:34] == U_TKT run 2026-12-02_19-12-07_u_tkt
+[12-02 19:26:02]   U_TKT 34500: kick 97% v 4.02 real_like 36.0% lowmu 56% push 30.0% | dxl1 fall 0% v 3.47 dxl0.6 fall 0% | hold knee 1.66 Nm sat 24% tau2 6.8 | roll 12 supsat 24% | rp10 fall 67%
+[12-02 19:26:05]   U_TKT 34500: 끌림 R 11.6 L 9.0 cm, 스윙 최저 R +0.2 L +0.9 cm
+[12-02 19:36:33]   U_TKT 34700: kick 96% v 3.96 real_like 44.7% lowmu 60% push 44.5% | dxl1 fall 0% v 2.97 dxl0.6 fall 8% | hold knee 1.55 Nm sat 19% tau2 6.5 | roll 9 supsat 17% | rp10 fall 33%
+[12-02 19:36:36]   U_TKT 34700: 끌림 R 7.9 L 15.9 cm, 스윙 최저 R +0.8 L +0.6 cm
+[12-02 19:36:36] T_SWEEP_DONE
