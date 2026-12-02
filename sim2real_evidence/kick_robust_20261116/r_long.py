@@ -11,9 +11,10 @@ import json, os, subprocess, sys, time
 
 import r_sweep as rs
 
-CAND = sys.argv[1] if len(sys.argv) > 1 else "RL"
-START = int(sys.argv[2]) if len(sys.argv) > 2 else 34500
-END = int(sys.argv[3]) if len(sys.argv) > 3 else 36300
+_ARGS = sys.argv[1:] if __name__ == "__main__" else []   # t_sweep.py 가 scuff 만 가져갈 때는 인자를 읽지 않는다
+CAND = _ARGS[0] if len(_ARGS) > 0 else "RL"
+START = int(_ARGS[1]) if len(_ARGS) > 1 else 34500
+END = int(_ARGS[2]) if len(_ARGS) > 2 else 36300
 CKPTS = list(range(START, END + 1, 200))
 RES = os.path.join(rs.HERE, "r_long_results.json" if CAND == "RL" else f"r_long_{CAND}_results.json")
 

@@ -1144,3 +1144,13 @@ class RobotV16TKBEnvCfg(RobotV16QCEnvCfg):
     def __post_init__(self):
         super().__post_init__()
         _apply_t(self, w_knee_ex=-0.1, w_tilt=-2.0, w_bonus=0.5)
+
+
+# V1-6T 2 차 (2026-12-02 16:30): 1 차 T0 가 35100 에서 킥 22 % 로 무너졌다. S3 34700 은 학습 kick_resolved 0.25 로 이미 무너지던 중이었고,
+#   noise std 도 0.45 → 0.49 로 커졌다. 2 차는 PPO 를 보수적으로 (entropy 0, desired_kl 0.005, train.py hydra 인자) 돌리고,
+#   킥을 끌어줄 S4 킥 순간 보너스 +2.0 후보 (TKB2) 를 더한다.
+@configclass
+class RobotV16TKB2EnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_t(self, w_knee_ex=-0.1, w_tilt=-2.0, w_bonus=2.0)
