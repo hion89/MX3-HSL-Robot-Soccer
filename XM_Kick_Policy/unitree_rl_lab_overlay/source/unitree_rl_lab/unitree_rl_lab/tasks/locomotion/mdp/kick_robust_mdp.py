@@ -1085,3 +1085,26 @@ def kick_strike_clear_bonus(env, target_h: float = 0.025, v_min: float = 0.3, fn
     mc = env._s4_min_clear
     val = torch.where(torch.isfinite(mc), torch.clamp(mc / target_h, 0.0, 1.0), torch.zeros_like(mc))
     return val * fire.float() / env.step_dt   # 한 번 주는 값 (보상 관리자가 dt 를 곱한다)
+
+
+# ============================================================================
+# V1-6T (2026-12-02): kick_s3_34700 이 실물에서 처음 안 넘어졌다 (pitch 최대 +41°, PROTECT 기준 전체 기울기 45° 에 가까움).
+# 여기서 무릎 과부하 방지와 킥 안정 조건을 넣는다.
+# ============================================================================
+def knee_torque_excess(env, threshold: float = 3.0, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    """T1: 무릎 |τ| 가 threshold [N·m] 를 넘는 만큼의 제곱합 (에피소드 전체). 상한 5 N·m 의 60 % 를 기준으로 한다."""
+    _require_resolved(asset_cfg, "joint_ids", "knee_torque_excess")
+    tau = env.scene[asset_cfg.name].data.applied_torque[:, asset_cfg.joint_ids].abs()
+    return torch.square(torch.clamp(tau - threshold, min=0.0)).sum(dim=1)
+
+
+def base_tilt_excess(env, threshold_deg: float = 15.0, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    """T2: 전체 기울기 acos(−g_z) (실물 fall_manager 의 PROTECT 판정과 같은 값) 가 threshold 를 넘는 만큼의 제곱 [rad²]."""
+    g = env.scene[asset_cfg.name].data.projected_gravity_b
+    tilt = torch.acos(torch.clamp(-g[:, 2] / torch.linalg.norm(g, dim=1).clamp(min=1e-6), -1.0, 1.0))
+    return torch.square(torch.clamp(tilt - threshold_deg * math.pi / 180.0, min=0.0))
+
+
+def metric_base_tilt_deg(env, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    g = env.scene[asset_cfg.name].data.projected_gravity_b
+    return torch.rad2deg(torch.acos(torch.clamp(-g[:, 2] / torch.linalg.norm(g, dim=1).clamp(min=1e-6), -1.0, 1.0)))

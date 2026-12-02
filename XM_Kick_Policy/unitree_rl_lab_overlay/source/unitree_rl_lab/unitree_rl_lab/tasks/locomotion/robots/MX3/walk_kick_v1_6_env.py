@@ -1053,14 +1053,14 @@ class RobotV16S3LEnvCfg(RobotV16QCEnvCfg):
 
 # V1-6S4 (2026-12-01): S3·S3L 은 킥 전 보너스를 차지 않고 받아 무너졌다. 킥 순간 한 번, 직전 휘두름의 최저 발 높이로
 #   보너스 (+0.5, 한 번 최대 0.5) 를 준다. 34300 에서 시작, 약 400 iteration 동안 올린다.
-def _apply_s4(cfg, w_bonus=0.5, w_knee=-0.1, ramp_steps=9600):
+def _apply_s4(cfg, w_bonus=0.5, w_knee=-0.1, ramp_steps=9600, target_h=0.025):
     _apply_s(cfg, w_swing=0.0, w_drag=0.0, w_knee=w_knee)
     for name in ("swing_foot_low", "foot_drag"):
         delattr(cfg.rewards, name)
         delattr(cfg.curriculum, f"{name}_w")
     cfg.rewards.kick_strike_clear_bonus = RewTerm(
         func=kr.kick_strike_clear_bonus, weight=0.0,
-        params={"target_h": 0.025, "v_min": 0.3, "fn_threshold": 1.0, "near": 0.35,
+        params={"target_h": target_h, "v_min": 0.3, "fn_threshold": 1.0, "near": 0.35,
                 "sensor_cfg": _feet_sensor(), "asset_cfg": _feet_asset(), "ball_cfg": SceneEntityCfg("ball")})
     cfg.curriculum.kick_strike_clear_bonus_w = CurrTerm(
         func=kr.ramp_reward_weight, params={"term_name": "kick_strike_clear_bonus", "target": w_bonus, "ramp_steps": ramp_steps})
@@ -1072,3 +1072,75 @@ class RobotV16S4EnvCfg(RobotV16QCEnvCfg):
     def __post_init__(self):
         super().__post_init__()
         _apply_s4(self)
+
+
+# V1-6S4B (2026-12-02): S4 35100 이 실물에서 발이 잔디에 걸려 2 회 모두 넘어졌다. S4 는 안정적이었지만 보너스 (+0.5) 가
+#   약해 휘두름 발 높이가 0.5 cm 그대로였다. 같은 킥 순간 보너스를 +2.0, 목표 높이 4 cm 로 올린다. 34300 에서 시작.
+@configclass
+class RobotV16S4BEnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_s4(self, w_bonus=2.0, target_h=0.04)
+
+
+# ============================================================================
+# V1-6T (2026-12-02): kick_s3_34700 (V1-6S3 model_34700) 이 실물에서 안 넘어졌고 자세가 S 후보 중 가장 안정적이었다.
+#   그 체크포인트에서 무릎 과부하 방지 (T1: 무릎 |τ| > 3 N·m 초과 제곱) 와 킥 안정 (T2: 전체 기울기 > 15° 초과 제곱) 을 넣는다.
+#   S3 의 휘두름 보너스는 뺀다 (S3 학습은 34700 뒤 그 보너스 때문에 무너졌다). S4 킥 순간 보너스는 TKB 에만 넣는다.
+#   공통: 마찰 1.0 고정, R1 (−0.05), 킥 뒤 무릎 균형 (−0.1). 새 항은 약 200 iteration 동안 올린다.
+#   후보: T0 (대조, 조건만 정리), TK (무릎 −0.1), TT (기울기 −2.0), TKT (둘 다), TKB (둘 다 + S4 보너스 +0.5).
+# ============================================================================
+T_RAMP_STEPS = 4800
+
+
+def _apply_t(cfg, w_knee_ex=0.0, w_tilt=0.0, w_bonus=0.0, ramp_steps=T_RAMP_STEPS):
+    _apply_s4(cfg, w_bonus=w_bonus, ramp_steps=ramp_steps)
+    cfg.rewards.metric_base_tilt = RewTerm(func=kr.metric_base_tilt_deg, weight=1e-6)
+    terms = []
+    if w_knee_ex:
+        cfg.rewards.knee_torque_excess = RewTerm(
+            func=kr.knee_torque_excess, weight=0.0,
+            params={"threshold": 3.0, "asset_cfg": SceneEntityCfg("robot", joint_names=[".*_knee_pitch_joint"])})
+        terms.append(("knee_torque_excess", w_knee_ex))
+    if w_tilt:
+        cfg.rewards.base_tilt_excess = RewTerm(func=kr.base_tilt_excess, weight=0.0, params={"threshold_deg": 15.0})
+        terms.append(("base_tilt_excess", w_tilt))
+    for name, w in terms:
+        setattr(cfg.curriculum, f"{name}_w", CurrTerm(func=kr.ramp_reward_weight,
+                                                     params={"term_name": name, "target": w, "ramp_steps": ramp_steps}))
+    _k_reattach_gate(cfg)
+
+
+@configclass
+class RobotV16T0EnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_t(self)
+
+
+@configclass
+class RobotV16TKEnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_t(self, w_knee_ex=-0.1)
+
+
+@configclass
+class RobotV16TTEnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_t(self, w_tilt=-2.0)
+
+
+@configclass
+class RobotV16TKTEnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_t(self, w_knee_ex=-0.1, w_tilt=-2.0)
+
+
+@configclass
+class RobotV16TKBEnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_t(self, w_knee_ex=-0.1, w_tilt=-2.0, w_bonus=0.5)
