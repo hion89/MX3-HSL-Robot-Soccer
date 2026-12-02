@@ -1132,3 +1132,7 @@ kick_rl_35500 이 실물에서 발이 바닥에 걸려 3/3 넘어진 뒤, MuJoCo
 - kick_s4_35100: 모든 조건의 넘어짐이 34300 과 같고, real_like 가 7.3 % 로 조금 낫다. 공은 약 15 % 느리다.
 - kick_s3_34700: 넓은 무작위화에 가장 강하지만, 킥 중 외력에 약하고 공이 느리다.
 - kick_s2_34900: 발을 가장 높이 들고 가장 덜 끌며, 외력에도 가장 강하다. 다만 헛차기가 17 % 다.
+
+### robo04 설치 (2026-12-02)
+
+사용자 요청으로 `robot_named_20261201_s` 묶음을 `~/incoming/robot_kick_models_20261201_s/` 에 복사하고 `install_s_kicks.sh kick_s4_35100` 을 실행했다. 해시 검증 3/3 OK, 백업 `~/incoming/kick_s_backup_AwT9kP`, 킥 선택 kick_qc_mu10_34300 → kick_s4_35100, hsl_bringup 빌드 성공. 설치된 킥 모델은 kick_s4_35100 (선택), kick_s3_34700, kick_s2_34900, kick_qc_mu10_34300, kick_power_22300 이다. 저장소 미러 (hsl_bringup launch·models) 도 같게 맞췄다. 모터 구동·initialpose 발행은 하지 않았다.
