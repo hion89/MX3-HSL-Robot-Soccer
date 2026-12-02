@@ -1136,3 +1136,7 @@ kick_rl_35500 이 실물에서 발이 바닥에 걸려 3/3 넘어진 뒤, MuJoCo
 ### robo04 설치 (2026-12-02)
 
 사용자 요청으로 `robot_named_20261201_s` 묶음을 `~/incoming/robot_kick_models_20261201_s/` 에 복사하고 `install_s_kicks.sh kick_s4_35100` 을 실행했다. 해시 검증 3/3 OK, 백업 `~/incoming/kick_s_backup_AwT9kP`, 킥 선택 kick_qc_mu10_34300 → kick_s4_35100, hsl_bringup 빌드 성공. 설치된 킥 모델은 kick_s4_35100 (선택), kick_s3_34700, kick_s2_34900, kick_qc_mu10_34300, kick_power_22300 이다. 저장소 미러 (hsl_bringup launch·models) 도 같게 맞췄다. 모터 구동·initialpose 발행은 하지 않았다.
+
+### kick_s4_35100 실물 1 회 (2026-12-02 15:49, 사용자 요청 "1번만")
+
+넘어짐 (s4_35100_r1_154929). 0.5~1.0 s 에 roll −17.6°, 1.5~2.0 s 에 +35° 로 반대쪽으로 크게 기울었다. 2.13 s 에 PROTECT 가 걸렸고 (roll +99°, pitch +89°), 3.83 s 에 STANDING_UP, 8.13 s 에 NORMAL 로 돌아왔다. 킥 중 PWM 95 % 이상 포화가 1.3~2.2 s 동안 양쪽 골반 (l pitch 6 회, r roll 6 회, r pitch 4 회) 과 왼무릎에서 나왔다. 34300 의 넘어지지 않은 시행 (11-30, 12-01 r1) 은 roll 최대 13~17° 였다. 기록은 sim2real_evidence/kick_trials_20261130/s4_35100_r1_154929* (bag .db3 는 커밋하지 않음).
