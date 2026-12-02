@@ -179,7 +179,7 @@ for _i in ("I", "I2"):
 # V1-6M (2026-11-26): L3 31800 + 속도·전압 따라 줄어드는 다리 토크 상한 (M1), + 상한 근처 벌점 (M1P), 더 약한 모터 (M1PH).
 for _j in ("J1", "J2", "J3", "J4", "J5", "J6", "K1", "K2", "K3", "K4", "K5", "K6", "L1", "L2", "L3",
            "M1", "M1P", "M1PH", "N1", "Q15", "Q17", "Q20", "Q13F", "QC",
-           "R1A", "R1B", "R2A", "R2D", "R12", "RL", "S", "S2", "S2H", "S3", "S3L", "S4", "S4B", "T0", "TK", "TT", "TKT", "TKB", "TKB2"):
+           "R1A", "R1B", "R2A", "R2D", "R12", "RL", "S", "S2", "S2H", "S3", "S3L", "S4", "S4B", "T0", "TK", "TT", "TKT", "TKB", "TKB2", "TKB2I"):
     gym.register(
         id=f"Unitree-MX3-WalkKick-V1-6{_j}",
         entry_point="isaaclab.envs:ManagerBasedRLEnv",

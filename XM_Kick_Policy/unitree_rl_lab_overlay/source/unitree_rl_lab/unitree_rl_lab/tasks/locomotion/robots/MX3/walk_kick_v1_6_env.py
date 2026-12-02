@@ -1154,3 +1154,12 @@ class RobotV16TKB2EnvCfg(RobotV16QCEnvCfg):
     def __post_init__(self):
         super().__post_init__()
         _apply_t(self, w_knee_ex=-0.1, w_tilt=-2.0, w_bonus=2.0)
+
+
+# V1-6TKB2I (2026-12-02 17:52): TKB2 장기학습은 재개하면서 램프가 0 부터 다시 시작해 (보너스 약 200 iteration 동안 약함)
+#   킥 성공이 77 → 60 → 52 % 로 떨어졌다. 같은 조건을 램프 없이 (1 iteration) 처음부터 목표 가중치로 준다.
+@configclass
+class RobotV16TKB2IEnvCfg(RobotV16QCEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _apply_t(self, w_knee_ex=-0.1, w_tilt=-2.0, w_bonus=2.0, ramp_steps=24)

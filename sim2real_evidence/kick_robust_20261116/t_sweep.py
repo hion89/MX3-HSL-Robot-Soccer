@@ -9,14 +9,14 @@ import r_sweep as rs
 from r_long import scuff
 
 CANDS = sys.argv[1:] or ["T0", "TK", "TT", "TKT", "TKB"]
-CKPTS = [34900, 35100]
+CKPTS = [int(x) for x in os.environ.get("CKPTS", "34900,35100").split(",")]   # U 탐색 (34300 시작) 은 CKPTS=34500,34700
 RES = os.path.join(rs.HERE, "t_sweep_results.json")
 
 
 def main():
     res = json.load(open(RES)) if os.path.isfile(RES) else []
     done = {(r["cand"], r["n"]) for r in res}
-    rs.log("V1-6T 탐색 평가 시작 (S3 34700 에서)")
+    rs.log(f"V1-6T/U 탐색 평가 시작 {CANDS} {CKPTS}")
     for c in CANDS:
         while True:
             st = rs.status(c)
